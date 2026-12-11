@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智慧餐飲營運管理系統｜旗艦完整版</title>
+<style>
+:root{--bg:#f4f6f9;--panel:#fff;--ink:#172033;--muted:#687386;--line:#e4e8ef;--blue:#315efb;--blue2:#edf1ff;--green:#13845b;--orange:#b96b12;--red:#bd4545;--purple:#7c3aed;--shadow:0 4px 18px #15264a0a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:var(--ink);line-height:1.5}
+header{background:linear-gradient(145deg,#17233d,#1e2d4d);color:#fff;padding:28px max(20px,calc((100% - 1380px)/2))}
+header h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
+header p{margin:0;color:#bcc9e0;font-size:13px}
+main{max-width:1380px;margin:24px auto;padding:0 18px 50px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:30px;cursor:pointer;font-weight:650;color:var(--muted);font-size:13px;transition:.2s}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 12px #315efb33}
+.tab:hover:not(.active){background:#f1f4fd;border-color:#cbd5f0}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.layout-wide{display:grid;grid-template-columns:1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px;transition:.2s}
+.card:hover{box-shadow:0 8px 26px #15264a12}
+h2{font-size:18px;margin:0 0 16px;font-weight:700;display:flex;align-items:center;gap:6px}
+h2::before{content:"";width:5px;height:20px;background:var(--blue);border-radius:4px;display:inline-block}
+h3{font-size:15px;margin:20px 0 10px;font-weight:650;color:#2d3a52}
+.sub{font-size:12px;color:var(--muted);margin:-6px 0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+label{display:block;font-size:12px;font-weight:650;color:#4b576c;margin-bottom:5px;letter-spacing:.2px}
+input,select{width:100%;border:1px solid #d9dfeb;border-radius:10px;padding:10px 12px;font-size:14px;background:#fff;color:var(--ink);outline:none;transition:.2s;font-family:inherit}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315efb20}
+.field{min-width:0}
+.unit{font-size:11px;color:var(--muted);margin-top:4px}
+button{border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;font-size:13px;transition:.2s;font-family:inherit;letter-spacing:.3px}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.secondary{background:#eef1f7;color:#344056}
+button.secondary:hover{background:#e2e7f0}
+button.danger{background:#fff0f0;color:var(--red)}
+button.danger:hover{background:#ffe0e0}
+button.success{background:#e8f8f0;color:var(--green)}
+button.success:hover{background:#d4f2e2}
+button.smallbtn{padding:7px 12px;font-size:12px;border-radius:8px}
+button.chip{padding:6px 12px;font-size:12px;border-radius:20px;background:#eef1f7;color:#344056;margin:0 4px 4px 0;font-weight:600}
+button.chip:hover{background:#dde4f2}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kpi{background:#f8faff;border:1px solid #e8ecf5;padding:14px 16px;border-radius:14px;transition:.2s}
+.kpi:hover{background:#f2f6ff;border-color:#d0dafa}
+.kpi small{display:block;color:var(--muted);font-size:11px;font-weight:550;letter-spacing:.3px}
+.kpi strong{font-size:24px;display:block;margin-top:2px;font-weight:700;letter-spacing:-.5px}
+.kpi em{font-size:11px;color:var(--muted);font-style:normal;display:block;margin-top:2px}
+.kpi.alert{background:#fff5f5;border-color:#fbcaca}
+.kpi.alert strong{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:650;font-size:11px;letter-spacing:.3px;text-transform:uppercase;background:#fafbff}
+tbody tr:hover{background:#fafbff}
+.notice{background:#eff4ff;color:#344d91;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.7;margin-top:14px;border-left:4px solid var(--blue)}
+.warn{background:#fff7ea;color:#86500e;border-left-color:#e0a040}
+.good{background:#edf8f2;color:#176c4b;border-left-color:#30b57a}
+.danger-note{background:#fff0f0;color:#a02a2a;border-left-color:#e05a5a}
+.pill{display:inline-block;border-radius:20px;background:#edf1ff;color:var(--blue);padding:4px 10px;font-size:11px;font-weight:700}
+.pill.green{background:#e8f8f0;color:var(--green)}
+.pill.orange{background:#fff3e0;color:var(--orange)}
+.pill.red{background:#ffe8e8;color:var(--red)}
+.hidden{display:none!important}
+.recipe-row{display:grid;grid-template-columns:1.2fr .7fr .6fr .7fr .6fr auto;gap:8px;align-items:end;margin-bottom:10px;background:#fafbff;padding:10px 12px;border-radius:12px;border:1px solid #eef1f8}
+.recipe-row label{font-size:10px;margin-bottom:3px}
+.recipe-row input{padding:8px 8px;font-size:12px;border-radius:8px}
+.meal-card{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:#fafbff;transition:.2s;cursor:pointer}
+.meal-card.active{border-color:var(--blue);background:#f5f8ff;box-shadow:0 0 0 3px #315efb18}
+.meal-card:hover:not(.active){background:#f5f8ff;border-color:#cbd5f0}
+.meal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+.meal-header strong{font-size:15px}
+.meal-actions{display:flex;gap:6px}
+.meal-actions button{padding:5px 10px;font-size:11px;border-radius:8px}
+.inventory-row{display:grid;grid-template-columns:1.4fr .7fr .6fr .7fr .6fr auto;gap:8px;align-items:end;margin-bottom:8px;background:#fafbff;padding:9px 12px;border-radius:12px;border:1px solid #eef1f8}
+.inventory-row.low-stock{background:#fff5f5;border-color:#fbcaca}
+.inventory-row label{font-size:10px;margin-bottom:3px}
+.inventory-row input{padding:7px 8px;font-size:12px;border-radius:8px}
+.weather-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.weather-icon{font-size:42px;line-height:1}
+.weather-info{flex:1;min-width:140px}
+.weather-info strong{font-size:18px;display:block}
+.weather-info small{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+.history-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.hstat{background:#f8faff;border:1px solid #e8ecf5;padding:10px 12px;border-radius:10px;text-align:center}
+.hstat strong{font-size:18px;display:block}
+.hstat small{font-size:11px;color:var(--muted)}
+.region-selects{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.sale-select-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sale-select-row .field{flex:1;min-width:120px}
+.history-table-wrap{overflow-x:auto}
+.chart-container{background:#fafbff;border:1px solid #eef1f8;border-radius:12px;padding:16px;overflow-x:auto}
+.chart-container svg{display:block;max-width:100%;height:auto}
+.menu-engineering{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.quadrant{background:#fafbff;border:2px solid #e8ecf5;border-radius:14px;padding:16px}
+.quadrant h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:6px}
+.quadrant.star{border-color:#30b57a}
+.quadrant.plowhorse{border-color:#315efb}
+.quadrant.puzzle{border-color:#e0a040}
+.quadrant.dog{border-color:#cbd5e0}
+.quadrant-item{padding:6px 8px;background:#fff;border-radius:8px;margin-bottom:6px;font-size:12px;display:flex;justify-content:space-between;gap:8px}
+.data-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.quick-picker{margin-top:10px;padding:10px 12px;background:#f3f6ff;border:1px dashed #cbd5f0;border-radius:12px}
+.quick-picker-title{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.3px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}.history-stats{grid-template-columns:1fr 1fr}.menu-engineering{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}
+  .recipe-row{grid-template-columns:1fr 1fr}.inventory-row{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:20px}
+  header h1{font-size:20px}main{padding:0 12px 40px}.card{padding:16px}
+  .history-row{grid-template-columns:1fr}.history-stats{grid-template-columns:1fr 1fr}
+  .region-selects{grid-template-columns:1fr}.data-actions{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧾 智慧餐飲營運管理系統</h1>
+  <p>餐點成本・地區天氣・歷史銷量・庫存自動扣減・菜單工程・數據分析</p>
+</header>
+<main>
+
+<!-- 分頁 -->
+<div class="tabs">
+  <button class="tab active" data-tab="dashboard">📊 營運儀表板</button>
+  <button class="tab" data-tab="menu">🍱 餐點與成本</button>
+  <button class="tab" data-tab="forecast">🔮 預測與備料</button>
+  <button class="tab" data-tab="inventory">📦 庫存與採購</button>
+  <button class="tab" data-tab="sales">📋 銷售紀錄</button>
+  <button class="tab" data-tab="analytics">📈 數據分析</button>
+  <button class="tab" data-tab="settings">⚙️ 資料設定</button>
+</div>
+
+<!-- ========== 營運儀表板 ========== -->
+<section id="dashboard">
+<div class="layout">
+  <div>
+    <div class="card">
+      <h2>今日營運條件</h2>
+      <div class="grid2">
+        <div class="field"><label>預計營業日</label><select id="weekday">
+          <option value="0">週日</option><option value="1">週一</option><option value="2">週二</option><option value="3">週三</option>
+          <option value="4">週四</option><option value="5">週五</option><option value="6">週六</option>
+        </select></div>
+        <div class="field"><label>天氣狀況（自動或手動）</label><select id="weather">
+          <option value="0">☀️ 晴天／一般</option>
+          <option value="0.1">⛅ 陰天（-10%）</option>
+          <option value="0.2">🌦️ 小雨（-20%）</option>
+          <option value="0.3">⛈️ 午後雷陣雨（-30%）</option>
+          <option value="0.4">🌧️ 大雨（-40%）</option>
+          <option value="0.5">🌊 豪雨（-50%）</option>
+        </select></div>
+        <div class="field"><label>手動預估基準銷量（份）</label><input id="baseSales" type="number" min="0" value="100"></div>
+        <div class="field"><label>安全備料比例（%）</label><input id="buffer" type="number" min="0" max="100" value="5"></div>
+      </div>
+      <div class="actions">
+        <button onclick="calculate()">🔄 立即推算</button>
+        <button class="secondary" onclick="resetDefaults()">↺ 恢復範例數值</button>
+      </div>
+      <div class="notice">預測：優先採用「歷史銷量學習」平均，再套用天氣與安全備料。無歷史紀錄時使用手動基準值。</div>
+    </div>
+
+    <div class="card">
+      <h2>即時天氣 API</h2>
+      <div class="region-selects">
+        <div class="field"><label>選擇縣市</label><select id="regionCity" onchange="onCityChange()"><option value="">載入中...</option></select></div>
+        <div class="field"><label>選擇鄉鎮市區</label><select id="regionDistrict"><option value="">請先選擇縣市</option></select></div>
+      </div>
+      <div class="weather-box">
+        <div class="weather-icon" id="wIcon">☀️</div>
+        <div class="weather-info">
+          <strong id="wCity">尚未選擇地區</strong>
+          <small id="wDesc">請選擇縣市與鄉鎮市區後，點擊下方按鈕</small>
+          <small id="wTemp"></small>
+        </div>
+        <button class="secondary smallbtn" onclick="fetchWeather()">📍 取得即時天氣</button>
+      </div>
+      <div class="notice" id="wNotice">取得後會自動套用天氣減量。</div>
+    </div>
+
+    <div class="card">
+      <h2>今日預測結果</h2>
+      <div class="kpis">
+        <div class="kpi"><small>預估可售份數</small><strong id="salesOut">70 份</strong><em>已套用天氣調整</em></div>
+        <div class="kpi"><small>建議備料份數</small><strong id="prepOut">74 份</strong><em>含安全備料</em></div>
+        <div class="kpi"><small>加權平均成本</small><strong id="unitCostOut">$36.00</strong><em>依餐點比例</em></div>
+        <div class="kpi"><small>預估總營收</small><strong id="revenueOut">$5,950</strong><em>依餐點比例</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>⚠️ 低庫存警示</h2>
+      <div id="lowStockAlert"><div class="notice good">目前所有食材庫存充足。</div></div>
+    </div>
+
+    <div class="card">
+      <h2>近 7 日營運快照</h2>
+      <div class="kpis">
+        <div class="kpi"><small>7日總銷售額</small><strong id="kpiRevenue7">—</strong><em>以歷史紀錄為準</em></div>
+        <div class="kpi"><small>7日總成本</small><strong id="kpiCost7">—</strong><em>食材+包材+變動</em></div>
+        <div class="kpi"><small>7日毛利</small><strong id="kpiProfit7">—</strong><em>銷售額−成本</em></div>
+        <div class="kpi"><small>平均日銷量</small><strong id="kpiAvgSales7">—</strong><em>近7日</em></div>
+      </div>
+      <div class="notice" id="dashboardTrendNote">累積足夠紀錄後可看趨勢。</div>
+    </div>
+
+    <div class="card">
+      <h2>成本與獲利概況</h2>
+      <div class="kpis">
+        <div class="kpi"><small>加權平均售價</small><strong id="priceOut">$85</strong></div>
+        <div class="kpi"><small>加權毛利率</small><strong id="marginOut">57.6%</strong></div>
+        <div class="kpi"><small>單份平均毛利</small><strong id="profitOut">$49.00</strong></div>
+        <div class="kpi"><small>損益兩平銷量</small><strong id="breakEvenOut">—</strong><em>以固定成本攤提</em></div>
+      </div>
+      <div class="notice warn">提醒：若未輸入人工、租金、水電瓦斯等費用，毛利率僅為已輸入成本的初步估算。</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ========== 餐點與成本 ========== -->
+<section id="menu" class="hidden">
+<div class="layout">
+  <div>
+    <div class="card">
+      <h2>餐點管理</h2>
+      <div class="sub">每個餐點有獨立售價、食材配方與包材成本。點擊卡片切換編輯。</div>
+      <div id="mealList"></div>
+      <button class="secondary smallbtn" onclick="addMeal()">＋ 新增餐點</button>
+    </div>
+
+    <div class="card" id="mealEditor">
+      <h2 id="editorTitle">編輯餐點</h2>
+      <div class="grid2">
+        <div class="field"><label>餐點名稱</label><input id="mealName" value="招牌滷肉飯＋燙青菜套餐"></div>
+        <div class="field"><label>每份售價（元）</label><input id="price" type="number" value="85" min="0" step="1"></div>
+        <div class="field"><label>每日固定成本分攤（元）</label><input id="fixedCost" type="number" value="800" min="0" step="10"><div class="unit">此餐點分攤的固定成本</div></div>
+        <div class="field"><label>其他變動成本／份（元）</label><input id="otherCost" type="number" value="0" min="0" step="0.5"></div>
+      </div>
+      <h3>食材配方</h3>
+      <div id="recipeRows"></div>
+      <button class="secondary smallbtn" onclick="addRecipe()">＋ 新增空白食材</button>
+      <div class="quick-picker" id="quickIngredientPicker"></div>
+      <datalist id="ingredientDatalist"></datalist>
+      <h3>包材與其他單份成本</h3>
+      <div class="grid2">
+        <div class="field"><label>餐盒（元／份）</label><input id="containerCost" type="number" value="3" min="0" step="0.5"></div>
+        <div class="field"><label>餐具／提袋（元／份）</label><input id="utensilCost" type="number" value="1" min="0" step="0.5"></div>
+        <div class="field"><label>其他配菜／醬料（元／份）</label><input id="sideCost" type="number" value="12" min="0" step="0.5"></div>
+        <div class="field"><label>目標毛利率（%）</label><input id="targetMargin" type="number" value="50" min="1" max="99" step="1"></div>
+      </div>
+      <h3>成本分析</h3>
+      <table><tbody id="costTable"></tbody></table>
+      <div class="notice" id="priceAdvice">系統將計算成本、毛利與目標毛利定價。</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>全餐點成本總覽</h2>
+      <table><thead><tr><th>餐點</th><th>售價</th><th>總成本</th><th>毛利率</th></tr></thead><tbody id="allMealsCostTable"></tbody></table>
+      <div class="notice" id="allMealsSummary">所有餐點的加權平均。</div>
+    </div>
+    <div class="card">
+      <h2>食材清單總覽</h2>
+      <table><thead><tr><th>食材</th><th>單位</th><th>使用餐點數</th></tr></thead><tbody id="ingredientOverview"></tbody></table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ========== 預測與備料 ========== -->
+<section id="forecast" class="hidden">
+<div class="layout">
+  <div>
+    <div class="card">
+      <h2>預測參數</h2>
+      <div class="grid3">
+        <div class="field"><label>預估銷量修正（%）</label><input id="salesAdjust" type="number" value="0" min="-90" max="300" step="1"></div>
+        <div class="field"><label>餐點銷售比例</label><select id="mealRatioMode"><option value="equal">平均分配</option><option value="manual">手動比例</option></select></div>
+        <div class="field"><label>手動比例說明</label><div style="font-size:12px;color:var(--muted);padding-top:9px">切換至「手動比例」後可於右側調整。</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>各餐點預估銷量</h2>
+      <table><thead><tr><th>餐點</th><th>比例</th><th>預估份數</th><th>建議備料</th></tr></thead><tbody id="mealSalesTable"></tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>今日食材備料建議</h2>
+      <table><thead><tr><th>食材</th><th>單位</th><th>建議總量</th><th>現有庫存</th><th>需採購</th></tr></thead><tbody id="prepTable"></tbody></table>
+      <div class="notice good" id="prepNote">已依照預估銷量計算備料。</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>餐點銷售比例</h2>
+      <div id="mealRatioRows"></div>
+      <div class="notice" id="ratioNote">各餐點預估銷售比例，總和自動正規化為 100%。</div>
+      <div class="actions">
+        <button class="secondary smallbtn" onclick="inferRatiosFromHistory()">📊 從歷史紀錄推算比例</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>未來 7 日預估</h2>
+      <div class="sub">i=0 用今日天氣；i>0 優先使用 API 預報，其次用同星期歷史平均。</div>
+      <table><thead><tr><th>日期</th><th>預估份數</th><th>預估營收</th></tr></thead><tbody id="forecast7Table"></tbody></table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ========== 庫存與採購 ========== -->
+<section id="inventory" class="hidden">
+<div class="layout">
+  <div>
+    <div class="card">
+      <h2>個別食材庫存與警示</h2>
+      <div class="sub">設定「警示閾值」，當庫存低於閾值時會自動顯示警示。單位以配方為準。</div>
+      <div id="inventoryRows"></div>
+      <div class="actions">
+        <button class="secondary smallbtn" onclick="renderInventory()">🔄 重新整理</button>
+        <button class="secondary smallbtn" onclick="autoFillInventory()">📦 依建議備料設定庫存</button>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>採購建議清單</h2>
+      <div class="grid2" style="margin-bottom:14px">
+        <div class="field"><label>供應商最小採購量（份等值）</label><input id="minimumOrder" type="number" value="0" min="0" step="1"></div>
+        <div class="field"><label>庫存價值估算</label><input id="inventoryValue" readonly style="background:#f0f2f7;color:var(--muted)"></div>
+      </div>
+      <table><thead><tr><th>食材</th><th>單位</th><th>建議備料</th><th>現有庫存</th><th>需採購</th></tr></thead><tbody id="buyTable"></tbody></table>
+      <div class="notice" id="purchaseNote">採購建議 = 建議備料 − 現有庫存，並依最小採購量調整。</div>
+    </div>
+    <div class="card">
+      <h2>低庫存警示</h2>
+      <div id="inventoryLowAlert"><div class="notice good">目前所有食材庫存充足。</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ========== 銷售紀錄 ========== -->
+<section id="sales" class="hidden">
+<div class="card">
+  <h2>每日銷售紀錄</h2>
+  <p class="sub">記錄每日銷售時，自動計算成本與銷售額，並從食材庫存扣除對應用量。</p>
+
+  <div class="history-stats">
+    <div class="hstat"><strong id="hAvg">—</strong><small>近14天平均</small></div>
+    <div class="hstat"><strong id="hMax">—</strong><small>最高銷量</small></div>
+    <div class="hstat"><strong id="hMin">—</strong><small>最低銷量</small></div>
+    <div class="hstat"><strong id="hRevenue">—</strong><small>累計銷售額</small></div>
+    <div class="hstat"><strong id="hCost">—</strong><small>累計成本</small></div>
+  </div>
+
+  <div class="sale-select-row" id="saleSelectRow"></div>
+
+  <div class="grid4" style="margin-bottom:14px">
+    <div class="field"><label>日期</label><input type="date" id="recordDate"></div>
+    <div class="field"><label>總銷售份數</label><input type="number" id="recordSales" min="0" value="80"></div>
+    <div class="field"><label>自動計算成本</label><input id="recordCostDisplay" readonly style="background:#f0f2f7;color:var(--muted)"></div>
+    <div class="field"><label>自動計算銷售額</label><input id="recordRevenueDisplay" readonly style="background:#f0f2f7;color:var(--muted)"></div>
+  </div>
+  <div class="actions" style="margin-top:0;margin-bottom:14px">
+    <button onclick="addHistoryWithDeduction()">＋ 新增紀錄並扣庫存</button>
+    <button class="secondary" onclick="previewSale()">👁️ 預覽計算結果</button>
+  </div>
+
+  <div class="history-table-wrap">
+    <table>
+      <thead><tr><th>日期</th><th>售出份數</th><th>銷售額</th><th>成本</th><th>毛利</th><th>操作</th></tr></thead>
+      <tbody id="historyTable"></tbody>
+    </table>
+  </div>
+
+  <div class="actions">
+    <button class="secondary" onclick="useHistoryAverage()">📈 使用歷史平均作為基準</button>
+    <button class="danger" onclick="clearHistory()">🗑️ 清除紀錄</button>
+  </div>
+  <div class="notice">新增紀錄時會依各餐點比例計算食材用量並扣除庫存；若庫存不足會提示。刪除紀錄時可選擇是否回補庫存。</div>
+</div>
+</section>
+
+<!-- ========== 數據分析 ========== -->
+<section id="analytics" class="hidden">
+<div class="layout-wide">
+  <div class="card">
+    <h2>📊 銷售趨勢</h2>
+    <div class="sub">顯示最近 14 天的每日銷售份數。</div>
+    <div class="chart-container" id="salesChartContainer">
+      <div style="text-align:center;color:var(--muted);padding:40px;font-size:13px">累積 2 筆以上銷售紀錄後，這裡將顯示趨勢圖。</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="card">
+      <h2>🍽️ 菜單工程分析</h2>
+      <div class="sub">依「銷售量」與「單位毛利」將餐點分為四象限，協助調整菜單。</div>
+      <div class="menu-engineering" id="menuEngineeringGrid"></div>
+      <div class="notice">TOP1（高銷高利）：維持品質；TOP2（高銷低利）：考慮調價或降低成本；TOP3（低銷高利）：增加曝光；TOP4（低銷低利）：考慮淘汰。</div>
+    </div>
+
+    <div class="card">
+      <h2>📅 星期與天氣分析</h2>
+      <h3>依星期幾</h3>
+      <table><thead><tr><th>星期</th><th>平均銷量</th><th>筆數</th></tr></thead><tbody id="weekdayAnalysis"></tbody></table>
+      <h3>依天氣</h3>
+      <table><thead><tr><th>天氣</th><th>平均銷量</th><th>筆數</th></tr></thead><tbody id="weatherAnalysis"></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💰 損益分析</h2>
+    <div class="grid4">
+      <div class="kpi"><small>累計銷售額</small><strong id="totalRevenue">—</strong></div>
+      <div class="kpi"><small>累計成本</small><strong id="totalCost">—</strong></div>
+      <div class="kpi"><small>累計毛利</small><strong id="totalProfit">—</strong></div>
+      <div class="kpi"><small>平均毛利率</small><strong id="avgMargin">—</strong></div>
+    </div>
+    <h3>近期每日損益</h3>
+    <div class="chart-container" id="profitChartContainer">
+      <div style="text-align:center;color:var(--muted);padding:40px;font-size:13px">累積紀錄後顯示每日毛利。</div>
+    </div>
+    <h3>各餐點累計銷售</h3>
+    <table><thead><tr><th>餐點</th><th>累計份數</th><th>累計營收</th><th>累計毛利</th></tr></thead><tbody id="mealPerformanceTable"></tbody></table>
+  </div>
+</div>
+</section>
+
+<!-- ========== 資料設定 ========== -->
+<section id="settings" class="hidden">
+<div class="layout-wide">
+  <div class="card">
+    <h2>💾 資料備份與還原</h2>
+    <div class="sub">所有資料儲存在此瀏覽器（localStorage）。建議定期匯出備份。</div>
+    <div class="data-actions">
+      <button onclick="exportJSON()">📤 匯出完整備份（JSON）</button>
+      <button class="secondary" onclick="document.getElementById('importFile').click()">📥 匯入備份</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+      <button class="secondary" onclick="exportCSV()">📊 匯出銷售紀錄（CSV）</button>
+    </div>
+    <div class="notice">匯出的 JSON 包含餐點、庫存、銷售歷史與設定，可用於備份或轉移到其他裝置。</div>
+  </div>
+
+  <div class="card">
+    <h2>🛠️ 進階選項</h2>
+    <div class="grid2">
+      <div class="field"><label>預設安全備料比例（%）</label><input id="settingsDefaultBuffer" type="number" value="5" min="0" max="100" step="1" onchange="saveSettings()"></div>
+      <div class="field"><label>預設供應商最小採購量</label><input id="settingsDefaultMinOrder" type="number" value="0" min="0" step="1" onchange="saveSettings()"></div>
+    </div>
+    <div class="notice">這些預設值會套用於新餐點與預測備料。</div>
+  </div>
+
+  <div class="card">
+    <h2>⚠️ 危險區域</h2>
+    <div class="notice danger-note">
+      以下操作無法復原。建議先匯出備份再執行。
+    </div>
+    <div class="actions">
+      <button class="danger" onclick="resetAllData()">🗑️ 清除所有資料並重置</button>
+      <button class="danger" onclick="clearHistoryOnly()">🗑️ 僅清除銷售紀錄</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ℹ️ 系統資訊</h2>
+    <table><tbody>
+      <tr><td>版本</td><td>v1.1</td></tr>
+      <tr><td>資料儲存</td><td>localStorage（單一瀏覽器）</td></tr>
+      <tr><td>天氣 API</td><td>Open-Meteo </td></tr>
+      <tr><td>餐點數量</td><td id="infoMealCount">0</td></tr>
+      <tr><td>歷史紀錄</td><td id="infoHistoryCount">0</td></tr>
+      <tr><td>食材總數</td><td id="infoIngredientCount">0</td></tr>
+    </tbody></table>
+  </div>
+</div>
+</section>
+
+<footer>智慧餐飲營運管理系統｜v1.1｜資料儲存在此瀏覽器</footer>
+</main>
+
+<script>
+/* ============================================================
+   工具函數
+============================================================ */
+const $ = id => document.getElementById(id);
+const money = n => "$" + (Number(n) || 0).toFixed(2);
+const nVal = id => Math.max(0, Number($(id).value) || 0);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const escapeAttr = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const jsStr = s => String(s == null ? "" : s).replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/"/g,'\\"');
+
+/* ============================================================
+   台灣地區經緯度
+============================================================ */
+const TAIWAN_REGIONS = {
+  "臺北市": { center:[25.0330,121.5654], districts:{"中正區":[25.0324,121.5184],"大同區":[25.0633,121.5131],"中山區":[25.0685,121.5266],"松山區":[25.0498,121.5578],"大安區":[25.0264,121.5435],"萬華區":[25.0366,121.4998],"信義區":[25.0330,121.5654],"士林區":[25.0930,121.5260],"北投區":[25.1320,121.5010],"內湖區":[25.0690,121.5890],"南港區":[25.0550,121.6070],"文山區":[24.9920,121.5700]} },
+  "新北市": { center:[25.0120,121.4650], districts:{"板橋區":[25.0110,121.4610],"三重區":[25.0610,121.4890],"中和區":[24.9990,121.4970],"永和區":[25.0080,121.5140],"新莊區":[25.0360,121.4500],"新店區":[24.9680,121.5410],"樹林區":[24.9910,121.4250],"鶯歌區":[24.9550,121.3540],"三峽區":[24.9340,121.3740],"淡水區":[25.1700,121.4420],"汐止區":[25.0630,121.6570],"瑞芳區":[25.1070,121.8080],"土城區":[24.9720,121.4430],"蘆洲區":[25.0850,121.4710],"五股區":[25.0830,121.4340],"泰山區":[25.0580,121.4340],"林口區":[25.0770,121.3920],"深坑區":[25.0010,121.6150],"石碇區":[24.9920,121.6580],"坪林區":[24.9370,121.7110],"三芝區":[25.2580,121.5020],"石門區":[25.2960,121.5690],"八里區":[25.1470,121.3960],"平溪區":[25.0260,121.7390],"雙溪區":[25.0340,121.8650],"貢寮區":[25.0220,121.9090],"金山區":[25.2230,121.6360],"萬里區":[25.1790,121.6890],"烏來區":[24.8650,121.5510]} },
+  "桃園市": { center:[24.9930,121.3010], districts:{"桃園區":[24.9930,121.3010],"中壢區":[24.9530,121.2240],"大溪區":[24.8810,121.2860],"楊梅區":[24.9080,121.1460],"蘆竹區":[25.0470,121.2920],"大園區":[25.0620,121.1930],"龜山區":[25.0330,121.3410],"八德區":[24.9290,121.2850],"龍潭區":[24.8640,121.2120],"平鎮區":[24.9100,121.2180],"新屋區":[24.9730,121.0950],"觀音區":[25.0380,121.1330],"復興區":[24.8180,121.3520]} },
+  "臺中市": { center:[24.1477,120.6736], districts:{"中區":[24.1430,120.6810],"東區":[24.1390,120.7010],"南區":[24.1220,120.6740],"西區":[24.1440,120.6610],"北區":[24.1630,120.6790],"西屯區":[24.1810,120.6390],"南屯區":[24.1340,120.6400],"北屯區":[24.1820,120.7070],"豐原區":[24.2520,120.7210],"東勢區":[24.2580,120.8270],"大甲區":[24.3470,120.6220],"清水區":[24.2680,120.5590],"沙鹿區":[24.2380,120.5600],"梧棲區":[24.2540,120.5310],"后里區":[24.3050,120.7110],"神岡區":[24.2580,120.6610],"潭子區":[24.2090,120.7060],"大雅區":[24.2280,120.6390],"新社區":[24.1880,120.8110],"石岡區":[24.2720,120.7740],"外埔區":[24.3430,120.6820],"大安區":[24.3480,120.5860],"烏日區":[24.1040,120.6230],"大肚區":[24.1530,120.5680],"龍井區":[24.1910,120.5450],"霧峰區":[24.0660,120.7000],"太平區":[24.1260,120.7290],"大里區":[24.1000,120.6860],"和平區":[24.1900,120.9000]} },
+  "臺南市": { center:[22.9999,120.2269], districts:{"中西區":[22.9920,120.1990],"東區":[22.9880,120.2260],"南區":[22.9590,120.1930],"北區":[23.0030,120.2120],"安平區":[23.0010,120.1630],"安南區":[23.0370,120.1840],"永康區":[23.0380,120.2530],"歸仁區":[22.9670,120.2930],"新化區":[23.0380,120.3110],"左鎮區":[23.0540,120.4040],"玉井區":[23.1240,120.4610],"楠西區":[23.1730,120.4850],"南化區":[23.0450,120.4770],"仁德區":[22.9390,120.2500],"關廟區":[22.9620,120.3290],"龍崎區":[22.9650,120.3910],"官田區":[23.1930,120.3150],"麻豆區":[23.1810,120.2490],"佳里區":[23.1650,120.1770],"西港區":[23.1230,120.2050],"七股區":[23.1410,120.1420],"將軍區":[23.1990,120.1250],"學甲區":[23.2340,120.1810],"北門區":[23.2670,120.1260],"新營區":[23.3100,120.3160],"後壁區":[23.3670,120.3630],"白河區":[23.3510,120.4160],"東山區":[23.3270,120.4590],"六甲區":[23.2320,120.3530],"下營區":[23.2350,120.2640],"柳營區":[23.2800,120.3260],"鹽水區":[23.3210,120.2680],"善化區":[23.1320,120.2970],"大內區":[23.1190,120.3490],"山上區":[23.1030,120.3520],"新市區":[23.0790,120.2950],"安定區":[23.1210,120.2370]} },
+  "高雄市": { center:[22.6273,120.3014], districts:{"楠梓區":[22.7280,120.3260],"左營區":[22.6870,120.2920],"鼓山區":[22.6510,120.2740],"三民區":[22.6590,120.3170],"鹽埕區":[22.6240,120.2860],"前金區":[22.6290,120.2940],"新興區":[22.6310,120.3070],"苓雅區":[22.6260,120.3180],"前鎮區":[22.5940,120.3190],"旗津區":[22.5900,120.2820],"小港區":[22.5650,120.3500],"鳳山區":[22.6270,120.3570],"林園區":[22.5030,120.3950],"大寮區":[22.6050,120.3970],"大樹區":[22.6930,120.4330],"大社區":[22.7290,120.3610],"仁武區":[22.7010,120.3520],"鳥松區":[22.6590,120.3800],"岡山區":[22.7960,120.2960],"橋頭區":[22.7580,120.3060],"燕巢區":[22.7930,120.3610],"田寮區":[22.7990,120.3920],"阿蓮區":[22.8460,120.3290],"路竹區":[22.8560,120.2610],"湖內區":[22.8880,120.2370],"茄萣區":[22.9060,120.1820],"永安區":[22.8180,120.2280],"彌陀區":[22.7950,120.2360],"梓官區":[22.7600,120.2670],"旗山區":[22.8880,120.4840],"美濃區":[22.9000,120.5420],"六龜區":[22.9950,120.6330],"甲仙區":[23.0800,120.5900],"杉林區":[23.0200,120.5400],"內門區":[22.9440,120.4620],"茂林區":[22.9730,120.6800],"桃源區":[23.1780,120.7600],"那瑪夏區":[23.2440,120.7020]} },
+  "基隆市": { center:[25.1276,121.7392], districts:{"仁愛區":[25.1270,121.7400],"信義區":[25.1290,121.7550],"中正區":[25.1450,121.7640],"中山區":[25.1440,121.7320],"安樂區":[25.1310,121.7160],"暖暖區":[25.0920,121.7400],"七堵區":[25.0970,121.7130]} },
+  "新竹市": { center:[24.8047,120.9714], districts:{"東區":[24.8000,120.9800],"北區":[24.8170,120.9640],"香山區":[24.7820,120.9230]} },
+  "新竹縣": { center:[24.8387,121.0177], districts:{"竹北市":[24.8380,121.0170],"竹東鎮":[24.7370,121.0890],"新埔鎮":[24.8270,121.0750],"關西鎮":[24.7930,121.1750],"湖口鄉":[24.9030,121.0430],"新豐鄉":[24.9000,120.9830],"峨眉鄉":[24.6960,121.0290],"寶山鄉":[24.7520,120.9860],"北埔鄉":[24.6940,121.0560],"芎林鄉":[24.7750,121.0790],"橫山鄉":[24.7200,121.1400],"尖石鄉":[24.7060,121.2010],"五峰鄉":[24.6350,121.1200]} },
+  "苗栗縣": { center:[24.5600,120.8214], districts:{"苗栗市":[24.5600,120.8210],"頭份市":[24.6870,120.9060],"竹南鎮":[24.6860,120.8760],"後龍鎮":[24.6150,120.7870],"通霄鎮":[24.4890,120.6790],"苑裡鎮":[24.4430,120.6540],"卓蘭鎮":[24.3120,120.8260],"造橋鄉":[24.6400,120.8650],"西湖鄉":[24.5570,120.7420],"頭屋鄉":[24.5800,120.8490],"公館鄉":[24.5050,120.8240],"銅鑼鄉":[24.4870,120.7870],"三義鄉":[24.3880,120.7700],"大湖鄉":[24.4220,120.8660],"獅潭鄉":[24.5400,120.9200],"三灣鄉":[24.6510,120.9580],"南庄鄉":[24.5980,121.0000],"泰安鄉":[24.4400,120.9500]} },
+  "彰化縣": { center:[24.0759,120.5440], districts:{"彰化市":[24.0760,120.5440],"員林市":[23.9580,120.5740],"和美鎮":[24.1080,120.5000],"鹿港鎮":[24.0570,120.4350],"溪湖鎮":[23.9620,120.4800],"二林鎮":[23.8990,120.3740],"田中鎮":[23.8610,120.5810],"北斗鎮":[23.8730,120.5240],"花壇鄉":[24.0280,120.5390],"芬園鄉":[24.0130,120.6290],"大村鄉":[23.9920,120.5470],"永靖鄉":[23.9220,120.5470],"伸港鄉":[24.1470,120.4840],"線西鄉":[24.1310,120.4690],"福興鄉":[24.0470,120.4260],"秀水鄉":[24.0350,120.4970],"埔心鄉":[23.9530,120.5350],"埔鹽鄉":[23.9930,120.4650],"大城鄉":[23.8540,120.3200],"芳苑鄉":[23.9250,120.3210],"竹塘鄉":[23.8600,120.4270],"社頭鄉":[23.8960,120.5820],"二水鄉":[23.8060,120.6170],"田尾鄉":[23.9020,120.5260],"埤頭鄉":[23.8910,120.4620],"溪州鄉":[23.8480,120.4860]} },
+  "南投縣": { center:[23.9100,120.6850], districts:{"南投市":[23.9100,120.6850],"埔里鎮":[23.9660,120.9640],"草屯鎮":[23.9760,120.6820],"竹山鎮":[23.7570,120.6820],"集集鎮":[23.8270,120.7840],"名間鄉":[23.8380,120.6990],"鹿谷鄉":[23.7450,120.7520],"中寮鄉":[23.8790,120.7660],"魚池鄉":[23.8960,120.9390],"國姓鄉":[24.0400,120.8570],"水里鄉":[23.8120,120.8570],"信義鄉":[23.6970,120.8530],"仁愛鄉":[24.0230,121.1340]} },
+  "雲林縣": { center:[23.7092,120.4313], districts:{"斗六市":[23.7090,120.4310],"斗南鎮":[23.6790,120.4770],"虎尾鎮":[23.7070,120.4350],"西螺鎮":[23.7980,120.4630],"土庫鎮":[23.6780,120.3930],"北港鎮":[23.5750,120.3020],"古坑鄉":[23.6430,120.5620],"大埤鄉":[23.6490,120.4320],"莿桐鄉":[23.7600,120.5030],"林內鄉":[23.7590,120.6140],"二崙鄉":[23.7720,120.4140],"崙背鄉":[23.7620,120.3530],"麥寮鄉":[23.7530,120.2540],"東勢鄉":[23.6970,120.3260],"褒忠鄉":[23.6970,120.3120],"臺西鄉":[23.7020,120.2010],"元長鄉":[23.6460,120.3200],"四湖鄉":[23.6370,120.2250],"口湖鄉":[23.5940,120.1850],"水林鄉":[23.5710,120.2450]} },
+  "嘉義市": { center:[23.4801,120.4491], districts:{"東區":[23.4790,120.4610],"西區":[23.4820,120.4370]} },
+  "嘉義縣": { center:[23.4518,120.2552], districts:{"太保市":[23.4590,120.3320],"朴子市":[23.4650,120.2450],"布袋鎮":[23.3780,120.1670],"大林鎮":[23.6010,120.4700],"民雄鄉":[23.5580,120.4280],"溪口鄉":[23.5830,120.3950],"新港鄉":[23.5560,120.3470],"六腳鄉":[23.5100,120.2810],"東石鄉":[23.4590,120.1400],"義竹鄉":[23.3750,120.2430],"鹿草鄉":[23.4310,120.3060],"水上鄉":[23.4280,120.4020],"中埔鄉":[23.4250,120.5230],"竹崎鄉":[23.5200,120.5520],"梅山鄉":[23.5800,120.5570],"番路鄉":[23.4580,120.5820],"大埔鄉":[23.2970,120.5950],"阿里山鄉":[23.5100,120.8000]} },
+  "屏東縣": { center:[22.6761,120.4942], districts:{"屏東市":[22.6760,120.4940],"潮州鎮":[22.5500,120.5440],"東港鎮":[22.4660,120.4540],"恆春鎮":[22.0020,120.7450],"萬丹鄉":[22.5900,120.4830],"長治鄉":[22.6770,120.5260],"麟洛鄉":[22.6510,120.5260],"九如鄉":[22.7350,120.4950],"里港鄉":[22.7790,120.4940],"鹽埔鄉":[22.7540,120.5670],"高樹鄉":[22.8220,120.6010],"萬巒鄉":[22.5720,120.5740],"內埔鄉":[22.6140,120.5720],"竹田鄉":[22.5860,120.5370],"新埤鄉":[22.5130,120.5660],"枋寮鄉":[22.3660,120.5940],"新園鄉":[22.5400,120.4590],"崁頂鄉":[22.5150,120.5080],"林邊鄉":[22.4340,120.5150],"南州鄉":[22.4910,120.5100],"佳冬鄉":[22.4170,120.5510],"琉球鄉":[22.3390,120.3730],"車城鄉":[22.0720,120.7100],"滿州鄉":[22.1000,120.8000],"枋山鄉":[22.2600,120.6500],"三地門鄉":[22.7130,120.6540],"霧臺鄉":[22.7480,120.7270],"瑪家鄉":[22.7060,120.6950],"泰武鄉":[22.6170,120.7000],"來義鄉":[22.5260,120.6760],"春日鄉":[22.3700,120.6700],"獅子鄉":[22.2650,120.7000],"牡丹鄉":[22.1320,120.7800]} },
+  "宜蘭縣": { center:[24.7570,121.7530], districts:{"宜蘭市":[24.7570,121.7530],"羅東鎮":[24.6770,121.7670],"蘇澳鎮":[24.5950,121.8510],"頭城鎮":[24.8570,121.8230],"礁溪鄉":[24.8220,121.7710],"壯圍鄉":[24.7460,121.7860],"員山鄉":[24.7450,121.7210],"冬山鄉":[24.6350,121.7530],"五結鄉":[24.6860,121.7970],"三星鄉":[24.6600,121.6520],"大同鄉":[24.6000,121.5500],"南澳鄉":[24.4650,121.8000]} },
+  "花蓮縣": { center:[23.9769,121.6015], districts:{"花蓮市":[23.9770,121.6020],"鳳林鎮":[23.7470,121.4530],"玉里鎮":[23.3360,121.3130],"新城鄉":[24.0360,121.6420],"吉安鄉":[23.9730,121.5650],"壽豐鄉":[23.8700,121.5080],"光復鄉":[23.6690,121.4230],"豐濱鄉":[23.5980,121.5030],"瑞穗鄉":[23.4970,121.3760],"富里鄉":[23.1800,121.2500],"秀林鄉":[24.1200,121.6200],"萬榮鄉":[23.7000,121.3500],"卓溪鄉":[23.4000,121.2000]} },
+  "臺東縣": { center:[22.7583,121.1444], districts:{"臺東市":[22.7580,121.1440],"成功鎮":[23.1000,121.3800],"關山鎮":[23.0480,121.1630],"卑南鄉":[22.7800,121.0800],"鹿野鄉":[22.9130,121.1370],"池上鄉":[23.1220,121.2170],"東河鄉":[22.9700,121.3000],"長濱鄉":[23.3200,121.4500],"太麻里鄉":[22.6100,121.0100],"大武鄉":[22.3600,120.9000],"綠島鄉":[22.6600,121.4900],"海端鄉":[23.0500,121.1000],"延平鄉":[22.9000,121.0800],"金峰鄉":[22.5700,120.9000],"達仁鄉":[22.4000,120.8500],"蘭嶼鄉":[22.0500,121.5500]} },
+  "澎湖縣": { center:[23.5711,119.5793], districts:{"馬公市":[23.5710,119.5790],"湖西鄉":[23.5830,119.6500],"白沙鄉":[23.6600,119.5900],"西嶼鄉":[23.6000,119.5100],"望安鄉":[23.3600,119.5000],"七美鄉":[23.2000,119.4200]} },
+  "金門縣": { center:[24.4321,118.3171], districts:{"金城鎮":[24.4320,118.3170],"金湖鎮":[24.4400,118.3700],"金沙鎮":[24.4800,118.4000],"金寧鄉":[24.4500,118.3200],"烈嶼鄉":[24.4300,118.2400],"烏坵鄉":[24.9900,119.4500]} },
+  "連江縣": { center:[26.1600,119.9500], districts:{"南竿鄉":[26.1520,119.9490],"北竿鄉":[26.2200,119.9900],"莒光鄉":[25.9700,119.9400],"東引鄉":[26.3700,120.4900]} }
+};
+
+/* ============================================================
+   資料模型
+============================================================ */
+const STORAGE_KEYS = {
+  meals: "foodMeals_v5",
+  inventory: "foodInventory_v5",
+  history: "foodHistory_v5",
+  ratios: "foodRatios_v5",
+  region: "foodRegion_v5",
+  settings: "foodSettings_v5"
+};
+
+let meals = [];
+let activeMealId = null;
+let inventory = {};
+let history = [];
+let manualRatios = {};
+let selectedRegion = { city: "新北市", district: "板橋區" };
+let appSettings = { defaultBuffer: 5, defaultMinOrder: 0 };
+let saleMealMode = "equal";
+let saleCustomSales = {};
+let weatherForecast7 = null; // [{date, code, rain}, ...]
+
+/* ============================================================
+   預設值
+============================================================ */
+function defaultMeals() {
+  return [
+    { id: uid(), name: "招牌滷肉飯＋燙青菜套餐", price: 85, fixedCost: 800, otherCost: 0,
+      containerCost: 3, utensilCost: 1, sideCost: 12, targetMargin: 50,
+      recipe: [
+        { name: "豬肉（生重）", qty: 100, unit: "克", price: 120/600, loss: 15 },
+        { name: "白米（生米）", qty: 75, unit: "克", price: 0.06, loss: 0 },
+        { name: "青菜（生重）", qty: 150, unit: "克", price: 0.08, loss: 20 }
+      ]
+    },
+    { id: uid(), name: "雞肉飯＋滷蛋套餐", price: 80, fixedCost: 600, otherCost: 0,
+      containerCost: 3, utensilCost: 1, sideCost: 10, targetMargin: 50,
+      recipe: [
+        { name: "雞肉（生重）", qty: 100, unit: "克", price: 0.18, loss: 12 },
+        { name: "白米（生米）", qty: 75, unit: "克", price: 0.06, loss: 0 },
+        { name: "滷蛋", qty: 1, unit: "顆", price: 6, loss: 0 }
+      ]
+    }
+  ];
+}
+
+/* ============================================================
+   資料載入 / 儲存
+============================================================ */
+function loadAllData() {
+  const savedMeals = localStorage.getItem(STORAGE_KEYS.meals) || localStorage.getItem("foodMeals_v4") || localStorage.getItem("foodMeals_v3");
+  if (savedMeals) {
+    try { meals = JSON.parse(savedMeals); } catch(e) { meals = defaultMeals(); }
+  } else {
+    meals = defaultMeals();
+  }
+  if (!meals.length) meals = defaultMeals();
+  meals.forEach(m => {
+    if (!m.id) m.id = uid();
+    if (!m.recipe) m.recipe = [];
+    if (m.fixedCost === undefined) m.fixedCost = 0;
+    if (m.otherCost === undefined) m.otherCost = 0;
+    if (m.containerCost === undefined) m.containerCost = 0;
+    if (m.utensilCost === undefined) m.utensilCost = 0;
+    if (m.sideCost === undefined) m.sideCost = 0;
+    if (m.targetMargin === undefined) m.targetMargin = 50;
+  });
+  activeMealId = meals[0].id;
+
+  const savedInv = localStorage.getItem(STORAGE_KEYS.inventory) || localStorage.getItem("foodInventory_v4") || localStorage.getItem("foodInventory_v3");
+  if (savedInv) {
+    try { inventory = JSON.parse(savedInv); } catch(e) { inventory = {}; }
+  } else { inventory = {}; }
+  Object.keys(inventory).forEach(k => {
+    if (inventory[k].threshold === undefined) inventory[k].threshold = 0;
+  });
+
+  const savedHistory = localStorage.getItem(STORAGE_KEYS.history) || localStorage.getItem("foodHistory_v4") || localStorage.getItem("foodHistory_v3");
+  if (savedHistory) {
+    try { history = JSON.parse(savedHistory); } catch(e) { history = []; }
+  } else { history = []; }
+  history = history.map(h => ({
+    date: h.date,
+    sales: h.sales || 0,
+    revenue: h.revenue !== undefined ? h.revenue : null,
+    cost: h.cost !== undefined ? h.cost : null,
+    profit: h.profit !== undefined ? h.profit : (h.revenue != null && h.cost != null ? h.revenue - h.cost : null),
+    dist: h.dist || null,
+    ingredientUse: h.ingredientUse || null,
+    weather: h.weather || null,
+    weekday: h.weekday !== undefined ? h.weekday : null
+  }));
+
+  const savedRatios = localStorage.getItem(STORAGE_KEYS.ratios) || localStorage.getItem("foodRatios_v4") || localStorage.getItem("foodRatios_v3");
+  if (savedRatios) {
+    try { manualRatios = JSON.parse(savedRatios); } catch(e) { manualRatios = {}; }
+  } else { manualRatios = {}; }
+
+  const savedRegion = localStorage.getItem(STORAGE_KEYS.region) || localStorage.getItem("foodRegion_v4") || localStorage.getItem("foodRegion_v3");
+  if (savedRegion) {
+    try { selectedRegion = JSON.parse(savedRegion); } catch(e) {}
+  }
+
+  const savedSettings = localStorage.getItem(STORAGE_KEYS.settings);
+  if (savedSettings) {
+    try { appSettings = { ...appSettings, ...JSON.parse(savedSettings) }; } catch(e) {}
+  }
+}
+
+function saveMeals() { localStorage.setItem(STORAGE_KEYS.meals, JSON.stringify(meals)); }
+function saveInventory() { localStorage.setItem(STORAGE_KEYS.inventory, JSON.stringify(inventory)); }
+function saveHistory() { localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(history)); }
+function saveRatios() { localStorage.setItem(STORAGE_KEYS.ratios, JSON.stringify(manualRatios)); }
+function saveRegion() { localStorage.setItem(STORAGE_KEYS.region, JSON.stringify(selectedRegion)); }
+function saveSettings() {
+  appSettings.defaultBuffer = Math.max(0, Math.min(100, Number($("settingsDefaultBuffer").value) || 5));
+  appSettings.defaultMinOrder = Math.max(0, Number($("settingsDefaultMinOrder").value) || 0);
+  localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(appSettings));
+}
+
+/* ============================================================
+   食材工具
+============================================================ */
+/** 收集所有餐點使用的食材，並彙整出現過的 name -> {name, unit, price, count} */
+function getAllIngredients() {
+  const map = new Map();
+  meals.forEach(m => {
+    (m.recipe || []).forEach(r => {
+      const name = (r.name || "").trim();
+      if (!name) return;
+      if (!map.has(name)) {
+        map.set(name, { name, unit: r.unit || "", price: Number(r.price) || 0, count: 0 });
+      }
+      const item = map.get(name);
+      item.count++;
+      // 取最常見的 unit / 最近的 price（保留第一次出現的為準，簡化）
+      if (!item.unit && r.unit) item.unit = r.unit;
+      if (item.price === 0 && r.price) item.price = Number(r.price) || 0;
+    });
+  });
+  return Array.from(map.values());
+}
+
+function updateIngredientDatalist() {
+  const dl = $("ingredientDatalist");
+  if (!dl) return;
+  const list = getAllIngredients();
+  dl.innerHTML = list.map(x => `<option value="${escapeAttr(x.name)}"></option>`).join("");
+}
+
+function renderQuickIngredientPicker() {
+  const picker = $("quickIngredientPicker");
+  if (!picker) return;
+  const currentMeal = getActiveMeal();
+  if (!currentMeal) { picker.innerHTML = ""; return; }
+  const currentNames = new Set((currentMeal.recipe || []).map(r => (r.name || "").trim()));
+  const available = getAllIngredients().filter(x => !currentNames.has(x.name));
+  if (!available.length) {
+    picker.innerHTML = '<div class="quick-picker-title">快速加入現有食材</div><div style="font-size:12px;color:var(--muted)">所有現有食材都已加入此餐點。</div>';
+    return;
+  }
+  picker.innerHTML = '<div class="quick-picker-title">快速加入現有食材</div>' +
+    available.map(x => `<button class="chip" onclick="addRecipeFromExisting('${jsStr(x.name)}')">＋ ${escapeAttr(x.name)}</button>`).join("");
+}
+
+function addRecipeFromExisting(name) {
+  const all = getAllIngredients();
+  const ing = all.find(x => x.name === name);
+  if (!ing) return;
+  const m = getActiveMeal();
+  if (!m) return;
+  if ((m.recipe || []).some(r => r.name === name)) {
+    alert("此餐點已包含該食材。");
+    return;
+  }
+  m.recipe.push({ name: ing.name, qty: 50, unit: ing.unit, price: ing.price, loss: 0 });
+  saveMeals();
+  renderRecipe();
+  renderCost();
+  renderInventory();
+  calculate();
+}
+
+/* ============================================================
+   地區選單
+============================================================ */
+function initRegionSelectors() {
+  const citySelect = $("regionCity");
+  citySelect.innerHTML = '<option value="">請選擇縣市</option>' +
+    Object.keys(TAIWAN_REGIONS).map(c => `<option value="${c}">${c}</option>`).join("");
+  const savedCity = selectedRegion.city || "新北市";
+  if (TAIWAN_REGIONS[savedCity]) {
+    citySelect.value = savedCity;
+    onCityChange(savedCity, selectedRegion.district);
+  } else {
+    citySelect.value = "新北市";
+    onCityChange("新北市", "板橋區");
+  }
+}
+
+function onCityChange(city, presetDistrict) {
+  const cityVal = city || $("regionCity").value;
+  const districtSelect = $("regionDistrict");
+  if (!cityVal || !TAIWAN_REGIONS[cityVal]) {
+    districtSelect.innerHTML = '<option value="">請先選擇縣市</option>';
+    return;
+  }
+  const districts = Object.keys(TAIWAN_REGIONS[cityVal].districts);
+  districtSelect.innerHTML = districts.map(d => `<option value="${d}">${d}</option>`).join("");
+  const target = presetDistrict && districts.includes(presetDistrict) ? presetDistrict : districts[0];
+  districtSelect.value = target;
+  selectedRegion.city = cityVal;
+  selectedRegion.district = target;
+  saveRegion();
+  updateWeatherDisplay();
+}
+
+function onDistrictChange() {
+  const city = $("regionCity").value;
+  const district = $("regionDistrict").value;
+  if (city && district) {
+    selectedRegion.city = city;
+    selectedRegion.district = district;
+    saveRegion();
+    updateWeatherDisplay();
+  }
+}
+
+function updateWeatherDisplay() {
+  $("wCity").textContent = `${selectedRegion.city} ${selectedRegion.district}`;
+  $("wDesc").textContent = "點擊下方按鈕取得即時天氣";
+  $("wTemp").textContent = "";
+  $("wIcon").textContent = "📍";
+}
+
+function getCoords() {
+  const city = selectedRegion.city;
+  const district = selectedRegion.district;
+  if (TAIWAN_REGIONS[city] && TAIWAN_REGIONS[city].districts[district]) {
+    return TAIWAN_REGIONS[city].districts[district];
+  }
+  if (TAIWAN_REGIONS[city]) return TAIWAN_REGIONS[city].center;
+  return [25.0330, 121.5654];
+}
+
+/* ============================================================
+   天氣 API（含 7 日預報）
+============================================================ */
+async function fetchWeather() {
+  const notice = $("wNotice");
+  if (!selectedRegion.city) {
+    notice.textContent = "⚠️ 請先選擇縣市與鄉鎮市區。";
+    notice.className = "notice warn";
+    return;
+  }
+  notice.textContent = "⏳ 正在取得天氣資料...";
+  notice.className = "notice";
+  try {
+    const [lat, lon] = getCoords();
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,precipitation&daily=weather_code,precipitation_sum&timezone=Asia/Taipei&forecast_days=7`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("API 回應錯誤");
+    const data = await res.json();
+    const cur = data.current;
+    const temp = cur.temperature_2m;
+    const code = cur.weather_code;
+    const precip = cur.precipitation || 0;
+    const weatherMap = {
+      0:{icon:"☀️",desc:"晴朗",rain:0},1:{icon:"🌤️",desc:"大致晴朗",rain:0},
+      2:{icon:"⛅",desc:"多雲",rain:0.1},3:{icon:"☁️",desc:"陰天",rain:0.1},
+      45:{icon:"🌫️",desc:"起霧",rain:0.1},48:{icon:"🌫️",desc:"霧淞",rain:0.1},
+      51:{icon:"🌦️",desc:"小毛毛雨",rain:0.2},53:{icon:"🌦️",desc:"毛毛雨",rain:0.2},55:{icon:"🌧️",desc:"大毛毛雨",rain:0.3},
+      61:{icon:"🌦️",desc:"小雨",rain:0.2},63:{icon:"🌧️",desc:"中雨",rain:0.3},65:{icon:"🌊",desc:"大雨",rain:0.4},
+      71:{icon:"❄️",desc:"小雪",rain:0.1},73:{icon:"❄️",desc:"中雪",rain:0.15},75:{icon:"❄️",desc:"大雪",rain:0.2},
+      80:{icon:"🌦️",desc:"陣雨",rain:0.2},81:{icon:"🌧️",desc:"強陣雨",rain:0.3},82:{icon:"🌊",desc:"暴雨",rain:0.5},
+      95:{icon:"⛈️",desc:"雷雨",rain:0.4},96:{icon:"⛈️",desc:"雷雨伴冰雹",rain:0.45},99:{icon:"⛈️",desc:"強雷雨伴冰雹",rain:0.5}
+    };
+    const w = weatherMap[code] || { icon: "🌡️", desc: "未知", rain: 0.1 };
+    $("wIcon").textContent = w.icon;
+    $("wDesc").textContent = w.desc;
+    $("wTemp").textContent = `氣溫 ${temp}°C｜降水量 ${precip} mm`;
+    $("wCity").textContent = `${selectedRegion.city} ${selectedRegion.district}（即時）`;
+    const weatherSelect = $("weather");
+    let closest = "0", minDiff = Infinity;
+    Array.from(weatherSelect.options).forEach(opt => {
+      const diff = Math.abs(parseFloat(opt.value) - w.rain);
+      if (diff < minDiff) { minDiff = diff; closest = opt.value; }
+    });
+    weatherSelect.value = closest;
+
+    // 保存 7 日預報
+    if (data.daily && data.daily.time) {
+      weatherForecast7 = data.daily.time.map((date, i) => {
+        const c = data.daily.weather_code[i];
+        const r = (weatherMap[c] || { rain: 0.1 }).rain;
+        return { date, code: c, rain: r };
+      });
+    }
+
+    notice.textContent = `✅ 已取得 ${selectedRegion.city} ${selectedRegion.district} 即時天氣：${w.desc}，氣溫 ${temp}°C。已自動套用天氣減量 ${(w.rain*100).toFixed(0)}%，並已載入未來 7 日預報。`;
+    notice.className = "notice good";
+    calculate();
+  } catch (err) {
+    notice.textContent = `⚠️ 無法取得天氣資料（${err.message}）。請手動選擇天氣狀況，或稍後再試。`;
+    notice.className = "notice warn";
+  }
+}
+
+/* ============================================================
+   餐點管理
+============================================================ */
+function getActiveMeal() { return meals.find(m => m.id === activeMealId) || meals[0]; }
+
+function renderMealList() {
+  $("mealList").innerHTML = meals.map(m => {
+    const isActive = m.id === activeMealId;
+    return `
+      <div class="meal-card ${isActive ? 'active' : ''}" onclick="selectMeal('${m.id}')">
+        <div class="meal-header">
+          <strong>${escapeAttr(m.name || '未命名餐點')}</strong>
+          <div class="meal-actions">
+            <button class="secondary smallbtn" onclick="event.stopPropagation();selectMeal('${m.id}')">編輯</button>
+            <button class="danger smallbtn" onclick="event.stopPropagation();deleteMeal('${m.id}')">刪除</button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--muted)">售價 $${m.price}｜食材 ${(m.recipe||[]).length} 項</div>
+      </div>
+    `;
+  }).join("") || '<div style="color:var(--muted);font-size:13px;padding:12px">尚無餐點</div>';
+}
+
+function selectMeal(id) {
+  activeMealId = id;
+  renderMealList();
+  loadMealToEditor();
+  renderCost();
+  calculate();
+}
+
+function addMeal() {
+  const m = {
+    id: uid(), name: "新餐點", price: 80, fixedCost: 500, otherCost: 0,
+    containerCost: 3, utensilCost: 1, sideCost: 10, targetMargin: 50,
+    recipe: []
+  };
+  // 若已有其他餐點，預設從第一項食材複製常用單位/單價
+  const all = getAllIngredients();
+  if (all.length) {
+    m.recipe.push({ name: all[0].name, qty: 50, unit: all[0].unit, price: all[0].price, loss: 0 });
+  }
+  meals.push(m);
+  activeMealId = m.id;
+  saveMeals();
+  renderMealList();
+  loadMealToEditor();
+  renderCost();
+  renderInventory();
+  calculate();
+}
+
+function deleteMeal(id) {
+  if (meals.length <= 1) return alert("至少需保留一個餐點");
+  if (!confirm("確定刪除此餐點？（歷史紀錄不會刪除，但此餐點的未來比例會清除）")) return;
+  meals = meals.filter(m => m.id !== id);
+  if (activeMealId === id) activeMealId = meals[0].id;
+  // 清理手動比例
+  delete manualRatios[id];
+  saveRatios();
+  saveMeals();
+  renderMealList();
+  loadMealToEditor();
+  renderCost();
+  renderInventory();
+  renderMealRatios();
+  calculate();
+}
+
+/* ============================================================
+   編輯器
+============================================================ */
+function loadMealToEditor() {
+  const m = getActiveMeal();
+  if (!m) return;
+  $("editorTitle").textContent = `編輯餐點：${m.name}`;
+  $("mealName").value = m.name;
+  $("price").value = m.price;
+  $("fixedCost").value = m.fixedCost;
+  $("otherCost").value = m.otherCost;
+  $("containerCost").value = m.containerCost;
+  $("utensilCost").value = m.utensilCost;
+  $("sideCost").value = m.sideCost;
+  $("targetMargin").value = m.targetMargin;
+  renderRecipe();
+}
+
+function renderRecipe() {
+  const m = getActiveMeal();
+  if (!m) return;
+  updateIngredientDatalist();
+  $("recipeRows").innerHTML = (m.recipe || []).map((r, i) => `
+    <div class="recipe-row">
+      <div><label>食材名稱</label><input data-i="${i}" data-k="name" list="ingredientDatalist" value="${escapeAttr(r.name)}"></div>
+      <div><label>每份用量</label><input data-i="${i}" data-k="qty" type="number" min="0" step="1" value="${r.qty}"></div>
+      <div><label>單位</label><input data-i="${i}" data-k="unit" value="${escapeAttr(r.unit)}"></div>
+      <div><label>單價（元／單位）</label><input data-i="${i}" data-k="price" type="number" min="0" step="0.001" value="${r.price}"></div>
+      <div><label>耗損率（%）</label><input data-i="${i}" data-k="loss" type="number" min="0" max="95" step="1" value="${r.loss}"></div>
+      <div><button class="danger smallbtn" onclick="removeRecipe(${i})">刪除</button></div>
+    </div>
+  `).join("") || '<div style="color:var(--muted);font-size:12px;padding:8px">尚無食材，請新增食材或使用下方快速加入。</div>';
+  $("recipeRows").querySelectorAll("input").forEach(el => {
+    el.addEventListener("change", onRecipeInputChange);
+  });
+  renderQuickIngredientPicker();
+}
+
+function onRecipeInputChange(e) {
+  const el = e.target;
+  const m2 = getActiveMeal();
+  if (!m2) return;
+  const i = +el.dataset.i, k = el.dataset.k;
+  const oldValue = m2.recipe[i][k];
+  m2.recipe[i][k] = (k === "name" || k === "unit") ? el.value : (Number(el.value) || 0);
+
+  // 食材名稱變更：若舊名不再被其他餐點使用，且 inventory 有舊名，遷移到新名（新名無庫存時）
+  if (k === "name") {
+    const oldName = String(oldValue || "").trim();
+    const newName = String(m2.recipe[i].name || "").trim();
+    if (oldName && newName && oldName !== newName) {
+      const stillUsed = meals.some(mm => (mm.recipe || []).some(rr => (rr.name || "").trim() === oldName));
+      if (!stillUsed && inventory[oldName]) {
+        if (!inventory[newName]) {
+          inventory[newName] = { ...inventory[oldName] };
+          delete inventory[oldName];
+          saveInventory();
+        }
+      }
+    }
+    // 若新名對應到已有食材，且 unit/price 為空，自動補上建議值
+    const all = getAllIngredients();
+    const found = all.find(x => x.name === newName);
+    if (found) {
+      if (!m2.recipe[i].unit) m2.recipe[i].unit = found.unit;
+      if (!m2.recipe[i].price) m2.recipe[i].price = found.price;
+    }
+  }
+  saveMeals();
+  renderCost();
+  renderInventory();
+  updateIngredientDatalist();
+  calculate();
+}
+
+function addRecipe() {
+  const m = getActiveMeal();
+  m.recipe.push({ name: "", qty: 50, unit: "克", price: 0.1, loss: 0 });
+  saveMeals();
+  renderRecipe();
+  renderCost();
+  renderInventory();
+  calculate();
+}
+
+function removeRecipe(i) {
+  const m = getActiveMeal();
+  m.recipe.splice(i, 1);
+  saveMeals();
+  renderRecipe();
+  renderCost();
+  renderInventory();
+  calculate();
+}
+
+/* ============================================================
+   成本計算
+============================================================ */
+function getMealCosts(m) {
+  const rows = (m.recipe || []).map(r => {
+    const lossRate = Math.min(95, Math.max(0, Number(r.loss) || 0)) / 100;
+    const cost = (Number(r.qty) || 0) * (Number(r.price) || 0) / (1 - lossRate);
+    return { ...r, cost };
+  });
+  const ingredient = rows.reduce((s, r) => s + r.cost, 0);
+  const extras = (Number(m.sideCost) || 0) + (Number(m.containerCost) || 0) + (Number(m.utensilCost) || 0) + (Number(m.otherCost) || 0);
+  return { rows, ingredient, extras, total: ingredient + extras };
+}
+
+function renderCost() {
+  const m = getActiveMeal();
+  if (!m) return;
+  const c = getMealCosts(m);
+  const price = m.price || 0;
+  const margin = price ? ((price - c.total) / price * 100) : 0;
+  const target = Math.min(99, Math.max(1, m.targetMargin || 50)) / 100;
+
+  $("costTable").innerHTML = `
+    <tr><td>食材成本（含耗損）</td><td>${money(c.ingredient)}</td></tr>
+    <tr><td>配菜、包材與其他變動成本</td><td>${money(c.extras)}</td></tr>
+    <tr style="font-weight:700;border-top:2px solid var(--line)"><th>單份估算總成本</th><th>${money(c.total)}</th></tr>
+    <tr><td>目前售價</td><td>${money(price)}</td></tr>
+    <tr><td>估算毛利率</td><td>${margin.toFixed(1)}%</td></tr>
+    <tr><td>目標毛利率定價</td><td>${money(c.total / (1 - target))}</td></tr>
+  `;
+  $("priceAdvice").textContent = `目前單份估算成本 ${money(c.total)}；若目標毛利率為 ${Math.round(target*100)}%，建議售價至少約 ${money(c.total/(1-target))}。`;
+
+  let totalPrice = 0, totalCost = 0;
+  $("allMealsCostTable").innerHTML = meals.map(mm => {
+    const cc = getMealCosts(mm);
+    const p = mm.price || 0;
+    const mg = p ? ((p - cc.total) / p * 100) : 0;
+    totalPrice += p;
+    totalCost += cc.total;
+    return `<tr><td>${escapeAttr(mm.name)}</td><td>${money(p)}</td><td>${money(cc.total)}</td><td>${mg.toFixed(1)}%</td></tr>`;
+  }).join("");
+  const avgPrice = meals.length ? totalPrice / meals.length : 0;
+  const avgCost = meals.length ? totalCost / meals.length : 0;
+  const avgMargin = avgPrice ? ((avgPrice - avgCost) / avgPrice * 100) : 0;
+  $("allMealsSummary").textContent = `共 ${meals.length} 個餐點，平均售價 ${money(avgPrice)}，平均成本 ${money(avgCost)}，平均毛利率 ${avgMargin.toFixed(1)}%。`;
+
+  // 食材總覽
+  const all = getAllIngredients();
+  $("ingredientOverview").innerHTML = all.map(ing =>
+    `<tr><td>${escapeAttr(ing.name)}</td><td>${escapeAttr(ing.unit)}</td><td>${ing.count}</td></tr>`
+  ).join("") || '<tr><td colspan="3" style="text-align:center;color:var(--muted)">尚無食材</td></tr>';
+}
+
+/* ============================================================
+   預測
+============================================================ */
+function getBaseSales() {
+  const manual = nVal("baseSales");
+  if (history.length >= 3) {
+    const recent = history.slice(0, 14);
+    const avg = recent.reduce((s, x) => s + (x.sales || 0), 0) / recent.length;
+    return avg > 0 ? avg : manual;
+  }
+  return manual;
+}
+
+function getMealRatios() {
+  const mode = $("mealRatioMode").value;
+  if (mode === "equal" || meals.length === 1) {
+    const eq = 1 / meals.length;
+    return meals.map(m => ({ id: m.id, ratio: eq }));
+  }
+  let raw = meals.map(m => Math.max(0, Number(manualRatios[m.id]) || 0));
+  let sum = raw.reduce((a, b) => a + b, 0);
+  if (sum <= 0) { raw = meals.map(() => 1); sum = meals.length; }
+  return meals.map((m, i) => ({ id: m.id, ratio: raw[i] / sum }));
+}
+
+function renderMealRatios() {
+  const mode = $("mealRatioMode").value;
+  const rows = $("mealRatioRows");
+  if (mode === "equal") {
+    rows.innerHTML = meals.map(m => `
+      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px">
+        <span>${escapeAttr(m.name)}</span><span class="pill">${(100/meals.length).toFixed(1)}%</span>
+      </div>
+    `).join("");
+  } else {
+    rows.innerHTML = meals.map(m => `
+      <div class="inventory-row" style="grid-template-columns:1.5fr .7fr">
+        <div><label>${escapeAttr(m.name)}</label><input type="number" min="0" step="1" value="${manualRatios[m.id] || 0}" onchange="updateManualRatio('${m.id}', this.value)"></div>
+        <div><label>比例（%）</label><span style="font-size:13px;font-weight:650;display:block;padding-top:8px" id="ratio-pct-${m.id}">—</span></div>
+      </div>
+    `).join("");
+    updateRatioPcts();
+  }
+}
+
+function updateManualRatio(id, val) {
+  manualRatios[id] = Math.max(0, Number(val) || 0);
+  saveRatios();
+  updateRatioPcts();
+  calculate();
+}
+
+function updateRatioPcts() {
+  const ratios = getMealRatios();
+  ratios.forEach(r => {
+    const el = $(`ratio-pct-${r.id}`);
+    if (el) el.textContent = (r.ratio * 100).toFixed(1) + "%";
+  });
+}
+
+function inferRatiosFromHistory() {
+  if (!history.length) return alert("目前沒有銷售紀錄可供推算。");
+  const totals = {};
+  let grand = 0;
+  history.forEach(h => {
+    if (!h.dist) return;
+    h.dist.forEach(d => {
+      if (typeof d.qty === "number" && d.qty > 0) {
+        totals[d.id] = (totals[d.id] || 0) + d.qty;
+        grand += d.qty;
+      }
+    });
+  });
+  if (grand === 0) return alert("歷史紀錄中沒有可用的餐點銷量資料。");
+  meals.forEach(m => {
+    manualRatios[m.id] = Math.round(((totals[m.id] || 0) / grand) * 1000);
+  });
+  saveRatios();
+  $("mealRatioMode").value = "manual";
+  renderMealRatios();
+  calculate();
+  alert("✅ 已依歷史紀錄推算餐點比例，並切換為手動模式。");
+}
+
+/* ============================================================
+   庫存
+============================================================ */
+function renderInventory() {
+  const list = getAllIngredients();
+  if (!list.length) {
+    $("inventoryRows").innerHTML = '<div style="color:var(--muted);font-size:13px;padding:8px">尚無食材，請先在餐點與成本新增。</div>';
+    return;
+  }
+  $("inventoryRows").innerHTML = list.map(ing => {
+    const inv = inventory[ing.name] || { qty: 0, unit: ing.unit, threshold: 0 };
+    const qty = Number(inv.qty) || 0;
+    const threshold = Number(inv.threshold) || 0;
+    const low = (threshold > 0 && qty <= threshold) || qty === 0;
+    return `
+      <div class="inventory-row ${low ? 'low-stock' : ''}">
+        <div><label>${escapeAttr(ing.name)}</label></div>
+        <div><label>庫存數量</label><input type="number" min="0" step="1" value="${qty}" onchange="updateInventory('${jsStr(ing.name)}', 'qty', this.value)"></div>
+        <div><label>單位</label><input value="${escapeAttr(inv.unit || ing.unit)}" readonly style="background:#f0f2f7;color:var(--muted)"></div>
+        <div><label>警示閾值</label><input type="number" min="0" step="1" value="${threshold}" onchange="updateInventory('${jsStr(ing.name)}', 'threshold', this.value)"></div>
+        <div><label>狀態</label><div style="padding-top:9px">${low ? '<span class="pill red">⚠️ 低庫存</span>' : '<span class="pill green">充足</span>'}</div></div>
+        <div></div>
+      </div>
+    `;
+  }).join("");
+  updateInventoryValue();
+}
+
+function updateInventory(name, field, val) {
+  if (!inventory[name]) inventory[name] = { qty: 0, unit: "", threshold: 0 };
+  inventory[name][field] = Math.max(0, Number(val) || 0);
+  saveInventory();
+  renderInventory();
+  renderLowStockAlerts();
+  calculate();
+}
+
+function updateInventoryValue() {
+  let total = 0;
+  const priceMap = new Map();
+  getAllIngredients().forEach(ing => priceMap.set(ing.name, ing.price || 0));
+  Object.keys(inventory).forEach(name => {
+    const inv = inventory[name];
+    const price = priceMap.get(name) || 0;
+    total += (inv.qty || 0) * price;
+  });
+  $("inventoryValue").value = money(total);
+}
+
+function autoFillInventory() {
+  if (!confirm("將依「預測與備料」的建議備料量，直接設定各食材庫存（會覆蓋現有數量）。\n\n若您是要「採購後追加庫存」，請手動修改庫存數字。\n\n確定要繼續嗎？")) return;
+  const dist = getSaleDistributionByPrep();
+  dist.forEach(ing => {
+    if (!inventory[ing.name]) inventory[ing.name] = { qty: 0, unit: ing.unit, threshold: 0 };
+    inventory[ing.name].qty = ing.qty;
+    inventory[ing.name].unit = ing.unit;
+  });
+  saveInventory();
+  renderInventory();
+  renderLowStockAlerts();
+  calculate();
+}
+
+/* ============================================================
+   主計算
+============================================================ */
+function calculate() {
+  const rain = nVal("weather");
+  const adjust = Number($("salesAdjust")?.value || 0) / 100;
+  const base = getBaseSales() * (1 + adjust);
+  const forecast = Math.max(0, Math.round(base * (1 - rain)));
+  const prep = Math.ceil(forecast * (1 + nVal("buffer") / 100));
+
+  const ratios = getMealRatios();
+  let weightedPrice = 0, weightedCost = 0;
+  meals.forEach(m => {
+    const r = ratios.find(x => x.id === m.id)?.ratio || 0;
+    const c = getMealCosts(m);
+    weightedPrice += (m.price || 0) * r;
+    weightedCost += c.total * r;
+  });
+  const avgMargin = weightedPrice ? ((weightedPrice - weightedCost) / weightedPrice * 100) : 0;
+  const avgProfit = weightedPrice - weightedCost;
+
+  $("salesOut").textContent = forecast + " 份";
+  $("prepOut").textContent = prep + " 份";
+  $("unitCostOut").textContent = money(weightedCost);
+  $("revenueOut").textContent = money(forecast * weightedPrice);
+  $("priceOut").textContent = money(weightedPrice);
+  $("marginOut").textContent = avgMargin.toFixed(1) + "%";
+  $("profitOut").textContent = money(avgProfit);
+
+  const totalFixed = meals.reduce((s, m) => s + (Number(m.fixedCost) || 0), 0);
+  $("breakEvenOut").textContent = avgProfit > 0 ? Math.ceil(totalFixed / avgProfit) + " 份" : (totalFixed > 0 ? "無法損益兩平" : "—");
+
+  // 各餐點預估
+  const mealSales = meals.map(m => {
+    const r = ratios.find(x => x.id === m.id)?.ratio || 0;
+    const mForecast = Math.round(forecast * r);
+    const mPrep = Math.ceil(mForecast * (1 + nVal("buffer") / 100));
+    return { meal: m, ratio: r, forecast: mForecast, prep: mPrep };
+  });
+
+  // 食材彙總
+  const ingredientMap = new Map();
+  mealSales.forEach(ms => {
+    (ms.meal.recipe || []).forEach(r => {
+      const name = (r.name || "").trim();
+      if (!name) return;
+      const lossRate = Math.min(95, Math.max(0, Number(r.loss) || 0)) / 100;
+      const qty = ((Number(r.qty) || 0) * ms.prep) / (1 - lossRate);
+      if (!ingredientMap.has(name)) ingredientMap.set(name, { name, unit: r.unit, totalQty: 0 });
+      ingredientMap.get(name).totalQty += qty;
+    });
+  });
+
+  // 今日食材備料
+  $("prepTable").innerHTML = Array.from(ingredientMap.values()).map(ing => {
+    const inv = inventory[ing.name] || { qty: 0, unit: ing.unit };
+    const need = Math.max(0, ing.totalQty - (inv.qty || 0));
+    return `<tr>
+      <td>${escapeAttr(ing.name)}</td><td>${escapeAttr(ing.unit)}</td>
+      <td>${ing.totalQty.toFixed(1)}</td>
+      <td>${(inv.qty||0).toFixed(1)}</td>
+      <td style="font-weight:700;color:${need>0?'var(--orange)':'var(--muted)'}">${need.toFixed(1)}</td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">尚無食材</td></tr>';
+
+  $("prepNote").textContent = `基準銷量 ${Math.round(base)} 份，天氣減量 ${(rain*100).toFixed(0)}%，預估售出 ${forecast} 份；加上 ${nVal("buffer")}% 安全量後，建議備料 ${prep} 份。`;
+
+  $("mealSalesTable").innerHTML = mealSales.map(ms =>
+    `<tr><td>${escapeAttr(ms.meal.name)}</td><td>${(ms.ratio*100).toFixed(1)}%</td><td>${ms.forecast} 份</td><td>${ms.prep} 份</td></tr>`
+  ).join("");
+
+  // 未來 7 日預估（含 API 預報 + 星期幾歷史平均）
+  const forecast7 = [];
+  const today = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today);
+    d.setDate(d.getDate() + i);
+    const dateStr = d.toISOString().slice(0, 10);
+    const wd = d.getDay();
+    let rainToday = rain;
+    if (i === 0) {
+      rainToday = rain;
+    } else if (weatherForecast7) {
+      const f = weatherForecast7.find(x => x.date === dateStr);
+      if (f) rainToday = f.rain;
+    }
+    // 用同星期幾的歷史平均（需 ≥2 筆）
+    const sameWd = history.filter(h => h.weekday === wd && h.sales != null && h.sales > 0);
+    const weekdayAvg = sameWd.length >= 2
+      ? sameWd.reduce((s, h) => s + h.sales, 0) / sameWd.length
+      : null;
+    const baseToday = weekdayAvg !== null ? weekdayAvg : base;
+    const sales = Math.round(baseToday * (1 - rainToday));
+    forecast7.push({
+      date: dateStr,
+      sales,
+      revenue: sales * weightedPrice,
+      src: i === 0 ? "今日" : (weekdayAvg !== null ? "星期平均" : "基準")
+    });
+  }
+  $("forecast7Table").innerHTML = forecast7.map(f =>
+    `<tr><td>${f.date} <span style="color:var(--muted);font-size:11px">(${f.src})</span></td><td>${f.sales} 份</td><td>${money(f.revenue)}</td></tr>`
+  ).join("");
+
+  // 採購清單
+  const minOrder = nVal("minimumOrder");
+  $("buyTable").innerHTML = Array.from(ingredientMap.values()).map(ing => {
+    const inv = inventory[ing.name] || { qty: 0, unit: ing.unit };
+    const stock = Math.max(0, inv.qty || 0);
+    const need = Math.max(0, ing.totalQty - stock);
+    const buy = need > 0 ? Math.max(minOrder, need) : 0;
+    return `<tr>
+      <td>${escapeAttr(ing.name)}</td><td>${escapeAttr(ing.unit)}</td>
+      <td>${ing.totalQty.toFixed(1)}</td>
+      <td>${stock.toFixed(1)}</td>
+      <td style="font-weight:700;color:${buy>0?'var(--orange)':'var(--muted)'}">${buy.toFixed(1)}</td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">尚無食材</td></tr>';
+
+  if ($("mealRatioMode").value === "manual") updateRatioPcts();
+  renderLowStockAlerts();
+  updateDashboardStats();
+  updateSaleRecordPreview();
+}
+
+function getSaleDistributionByPrep() {
+  const rain = nVal("weather");
+  const base = getBaseSales();
+  const forecast = Math.max(0, Math.round(base * (1 - rain)));
+  const prep = Math.ceil(forecast * (1 + nVal("buffer") / 100));
+  const ratios = getMealRatios();
+  const result = new Map();
+  meals.forEach(m => {
+    const r = ratios.find(x => x.id === m.id)?.ratio || 0;
+    const mPrep = Math.ceil(prep * r);
+    (m.recipe || []).forEach(rec => {
+      const name = (rec.name || "").trim();
+      if (!name) return;
+      const lossRate = Math.min(95, Math.max(0, Number(rec.loss) || 0)) / 100;
+      const qty = ((Number(rec.qty) || 0) * mPrep) / (1 - lossRate);
+      if (!result.has(name)) result.set(name, { name, unit: rec.unit, qty: 0 });
+      result.get(name).qty += qty;
+    });
+  });
+  return Array.from(result.values());
+}
+
+/* ============================================================
+   低庫存警示
+============================================================ */
+function renderLowStockAlerts() {
+  const alerts = [];
+  Object.keys(inventory).forEach(name => {
+    const inv = inventory[name];
+    const qty = Number(inv.qty) || 0;
+    const threshold = Number(inv.threshold) || 0;
+    if ((threshold > 0 && qty <= threshold) || qty === 0) {
+      alerts.push({ name, qty, threshold, unit: inv.unit || "" });
+    }
+  });
+
+  const dashAlert = $("lowStockAlert");
+  const invAlert = $("inventoryLowAlert");
+  const html = alerts.length
+    ? alerts.map(a => {
+        const reason = a.qty === 0 ? "庫存為 0" : `已低於警示值 ${a.threshold}`;
+        return `<div class="notice warn" style="margin-top:6px">⚠️ <strong>${escapeAttr(a.name)}</strong>：庫存 ${a.qty.toFixed(1)} ${escapeAttr(a.unit)}（${reason}）。</div>`;
+      }).join("")
+    : '<div class="notice good">目前所有食材庫存充足。</div>';
+  if (dashAlert) dashAlert.innerHTML = html;
+  if (invAlert) invAlert.innerHTML = html;
+}
+
+/* ============================================================
+   儀表板統計
+============================================================ */
+function updateDashboardStats() {
+  const recent7 = history.slice(0, 7);
+  const rev7 = recent7.reduce((s, x) => s + (x.revenue || 0), 0);
+  const cost7 = recent7.reduce((s, x) => s + (x.cost || 0), 0);
+  const profit7 = recent7.reduce((s, x) => s + (x.profit || 0), 0);
+  const avgSales7 = recent7.length ? recent7.reduce((s, x) => s + (x.sales || 0), 0) / recent7.length : 0;
+  $("kpiRevenue7").textContent = money(rev7);
+  $("kpiCost7").textContent = money(cost7);
+  $("kpiProfit7").textContent = money(profit7);
+  $("kpiAvgSales7").textContent = Math.round(avgSales7) + " 份";
+  if (history.length < 3) {
+    $("dashboardTrendNote").textContent = "累積 3 筆以上銷售紀錄後，快照將更有參考價值。";
+  } else if (recent7.length < 7) {
+    $("dashboardTrendNote").textContent = `目前僅有 ${recent7.length} 筆近期紀錄，累積至 7 筆後可看完整週快照。`;
+  } else {
+    $("dashboardTrendNote").textContent = `近 7 日平均毛利率 ${rev7 > 0 ? ((profit7 / rev7) * 100).toFixed(1) : 0}%。`;
+  }
+}
+
+/* ============================================================
+   銷售紀錄
+============================================================ */
+function renderSaleSelectors() {
+  const row = $("saleSelectRow");
+  if (!row) return;
+  let html = `
+    <div class="field" style="flex:0 0 auto">
+      <label>分配模式</label>
+      <select id="saleModeSelect" onchange="onSaleModeChange()">
+        <option value="equal" ${saleMealMode==='equal'?'selected':''}>依比例平均分配</option>
+        <option value="manual" ${saleMealMode==='manual'?'selected':''}>自訂各餐點份數</option>
+      </select>
+    </div>
+  `;
+  if (saleMealMode === "manual") {
+    meals.forEach(m => {
+      const v = saleCustomSales[m.id] ?? 0;
+      html += `<div class="field" style="flex:1;min-width:130px">
+        <label>${escapeAttr(m.name)}</label>
+        <input type="number" min="0" step="1" value="${v}" onchange="updateSaleCustom('${m.id}', this.value)">
+      </div>`;
+    });
+  } else {
+    html += `<div class="field" style="flex:1;min-width:200px"><label>說明</label>
+      <div style="font-size:12px;color:var(--muted);padding-top:9px">總份數將依「預測與備料」頁比例分配。</div></div>`;
+  }
+  row.innerHTML = html;
+}
+
+function onSaleModeChange() {
+  saleMealMode = $("saleModeSelect").value;
+  if (saleMealMode === "manual") {
+    const total = nVal("recordSales");
+    const base = Math.floor(total / meals.length);
+    let rem = total - base * meals.length;
+    meals.forEach((m, i) => {
+      saleCustomSales[m.id] = base + (i < rem ? 1 : 0);
+    });
+  }
+  renderSaleSelectors();
+  updateSaleRecordPreview();
+}
+
+function updateSaleCustom(id, val) {
+  saleCustomSales[id] = Math.max(0, Number(val) || 0);
+  updateSaleRecordPreview();
+}
+
+function getSaleDistribution() {
+  const total = Math.max(0, Number($("recordSales").value) || 0);
+  if (saleMealMode === "manual") {
+    return meals.map(m => ({ meal: m, qty: Math.max(0, Number(saleCustomSales[m.id]) || 0) }));
+  }
+  const ratios = getMealRatios();
+  let assigned = 0;
+  const arr = meals.map(m => {
+    const r = ratios.find(x => x.id === m.id)?.ratio || 0;
+    const q = Math.floor(total * r);
+    assigned += q;
+    return { meal: m, qty: q };
+  });
+  let rem = total - assigned;
+  let idx = 0;
+  while (rem > 0) { arr[idx % arr.length].qty += 1; rem--; idx++; }
+  return arr;
+}
+
+function computeSale() {
+  const dist = getSaleDistribution();
+  let revenue = 0, cost = 0;
+  const ingredientUse = new Map();
+  dist.forEach(({ meal, qty }) => {
+    if (qty <= 0) return;
+    const c = getMealCosts(meal);
+    revenue += (meal.price || 0) * qty;
+    cost += c.total * qty;
+    (meal.recipe || []).forEach(r => {
+      const name = (r.name || "").trim();
+      if (!name) return;
+      const useQty = (Number(r.qty) || 0) * qty;
+      if (!ingredientUse.has(name)) ingredientUse.set(name, { name, unit: r.unit, qty: 0 });
+      ingredientUse.get(name).qty += useQty;
+    });
+  });
+  return { dist, revenue, cost, profit: revenue - cost, ingredientUse };
+}
+
+function updateSaleRecordPreview() {
+  if (!$("recordCostDisplay")) return;
+  const s = computeSale();
+  $("recordCostDisplay").value = money(s.cost);
+  $("recordRevenueDisplay").value = money(s.revenue);
+}
+
+function previewSale() {
+  const s = computeSale();
+  let msg = `日期：${$("recordDate").value}\n總銷售額：${money(s.revenue)}\n總成本：${money(s.cost)}\n毛利：${money(s.profit)}\n\n各餐點份數：\n`;
+  s.dist.forEach(d => { if (d.qty > 0) msg += `- ${d.meal.name}：${d.qty} 份\n`; });
+  msg += `\n將扣除以下食材庫存：\n`;
+  s.ingredientUse.forEach(ing => {
+    const inv = inventory[ing.name] || { qty: 0, unit: ing.unit };
+    msg += `- ${ing.name}：${ing.qty.toFixed(1)} ${ing.unit}（現有 ${(inv.qty||0).toFixed(1)}）\n`;
+  });
+  alert(msg);
+}
+
+function addHistoryWithDeduction() {
+  const date = $("recordDate").value || new Date().toISOString().slice(0, 10);
+  const totalSales = Number($("recordSales").value);
+  if (!Number.isFinite(totalSales) || totalSales < 0) return alert("請輸入有效的銷售份數（≥ 0）");
+
+  const s = computeSale();
+  const shortages = [];
+  s.ingredientUse.forEach(ing => {
+    const inv = inventory[ing.name] || { qty: 0, unit: ing.unit };
+    if ((inv.qty || 0) < ing.qty) {
+      shortages.push(`${ing.name}：需 ${ing.qty.toFixed(1)} ${ing.unit}，庫存 ${(inv.qty||0).toFixed(1)}`);
+    }
+  });
+  if (shortages.length) {
+    if (!confirm(`以下食材庫存不足，仍要新增並扣至 0 嗎？\n\n${shortages.join("\n")}`)) return;
+  }
+
+  s.ingredientUse.forEach(ing => {
+    const inv = inventory[ing.name] || { qty: 0, unit: ing.unit };
+    inv.qty = Math.max(0, (inv.qty || 0) - ing.qty);
+    inventory[ing.name] = inv;
+  });
+  saveInventory();
+
+  const weekday = new Date(date).getDay();
+  history.unshift({
+    date,
+    sales: totalSales,
+    revenue: s.revenue,
+    cost: s.cost,
+    profit: s.profit,
+    dist: s.dist.map(d => ({ id: d.meal.id, name: d.meal.name, qty: d.qty })),
+    ingredientUse: Array.from(s.ingredientUse.values()).map(x => ({ name: x.name, unit: x.unit, qty: x.qty })),
+    weather: nVal("weather"),
+    weekday
+  });
+  if (history.length > 180) history = history.slice(0, 180);
+  saveHistory();
+  renderHistory();
+  renderInventory();
+  calculate();
+  alert(`✅ 已新增 ${date} 紀錄\n銷售額：${money(s.revenue)}\n成本：${money(s.cost)}\n毛利：${money(s.profit)}\n庫存已自動扣除。`);
+}
+
+function renderHistory() {
+  $("historyTable").innerHTML = history.map((x, i) => {
+    const rev = x.revenue != null ? money(x.revenue) : "—";
+    const cost = x.cost != null ? money(x.cost) : "—";
+    const profit = (x.revenue != null && x.cost != null) ? money(x.revenue - x.cost) : "—";
+    const isProfit = (x.revenue != null && x.cost != null) && (x.revenue - x.cost) > 0;
+    return `<tr>
+      <td>${x.date}</td>
+      <td>${x.sales} 份</td>
+      <td>${rev}</td>
+      <td>${cost}</td>
+      <td style="font-weight:650;color:${isProfit?'var(--green)':'var(--red)'}">${profit}</td>
+      <td><button class="danger smallbtn" onclick="deleteHistory(${i})">刪除</button></td>
+    </tr>`;
+  }).join("") || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">尚無紀錄</td></tr>';
+
+  if (history.length) {
+    const recent = history.slice(0, 14);
+    const avg = recent.reduce((s, x) => s + (x.sales || 0), 0) / recent.length;
+    const max = Math.max(...recent.map(x => x.sales || 0));
+    const min = Math.min(...recent.map(x => x.sales || 0));
+    const totalRev = history.reduce((s, x) => s + (x.revenue || 0), 0);
+    const totalCost = history.reduce((s, x) => s + (x.cost || 0), 0);
+    $("hAvg").textContent = Math.round(avg) + " 份";
+    $("hMax").textContent = max + " 份";
+    $("hMin").textContent = min + " 份";
+    $("hRevenue").textContent = money(totalRev);
+    $("hCost").textContent = money(totalCost);
+  } else {
+    $("hAvg").textContent = "—"; $("hMax").textContent = "—"; $("hMin").textContent = "—";
+    $("hRevenue").textContent = "—"; $("hCost").textContent = "—";
+  }
+}
+
+function deleteHistory(i) {
+  const record = history[i];
+  if (!record) return;
+  let restoreStock = false;
+  if (record.ingredientUse && record.ingredientUse.length) {
+    const choice = prompt(
+      "刪除此筆紀錄。請選擇庫存處理方式：\n\n輸入 1：回補庫存（加回此筆扣除的用量）\n輸入 2：不回補庫存（僅刪除紀錄）\n\n按「取消」中止操作。",
+      "1"
+    );
+    if (choice === null) return;
+    if (choice === "1") {
+      restoreStock = true;
+    } else if (choice !== "2") {
+      alert("無效輸入，已取消。");
+      return;
+    }
+  } else {
+    if (!confirm("刪除此筆紀錄？（此筆無食材用量明細）")) return;
+  }
+
+  if (restoreStock) {
+    record.ingredientUse.forEach(ing => {
+      if (!inventory[ing.name]) inventory[ing.name] = { qty: 0, unit: ing.unit, threshold: 0 };
+      inventory[ing.name].qty = (inventory[ing.name].qty || 0) + (Number(ing.qty) || 0);
+    });
+    saveInventory();
+  }
+
+  history.splice(i, 1);
+  saveHistory();
+  renderHistory();
+  renderInventory();
+  renderLowStockAlerts();
+  calculate();
+  renderAnalytics();
+}
+
+function clearHistory() {
+  if (confirm("確定清除所有銷售紀錄？此動作無法復原，已扣除的庫存也不會回補。")) {
+    history = [];
+    saveHistory();
+    renderHistory();
+    calculate();
+    renderAnalytics();
+  }
+}
+
+function useHistoryAverage() {
+  if (!history.length) return alert("目前沒有銷售紀錄，請先新增。");
+  const recent = history.slice(0, 14);
+  const avg = recent.reduce((s, x) => s + (x.sales || 0), 0) / Math.min(14, history.length);
+  $("baseSales").value = Math.round(avg);
+  calculate();
+  document.querySelector('[data-tab="dashboard"]').click();
+}
+
+/* ============================================================
+   數據分析
+============================================================ */
+function renderAnalytics() {
+  renderSalesChart();
+  renderMenuEngineering();
+  renderWeekdayWeatherAnalysis();
+  renderProfitAnalysis();
+}
+
+function renderSalesChart() {
+  const container = $("salesChartContainer");
+  if (!container) return;
+  const last14 = history.slice(0, 14).reverse();
+  if (last14.length < 2) {
+    container.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px;font-size:13px">累積 2 筆以上銷售紀錄後，這裡將顯示趨勢圖。</div>';
+    return;
+  }
+  const w = Math.max(600, container.clientWidth - 32);
+  const h = 240;
+  const pad = { t: 20, r: 20, b: 50, l: 50 };
+  const iw = w - pad.l - pad.r;
+  const ih = h - pad.t - pad.b;
+  const maxSales = Math.max(...last14.map(x => x.sales || 0), 10);
+  const barWidth = iw / last14.length * 0.7;
+  const barGap = iw / last14.length * 0.3;
+  let svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + ih * (i / 4);
+    const val = Math.round(maxSales * (1 - i / 4));
+    svg += `<line x1="${pad.l}" y1="${y}" x2="${w - pad.r}" y2="${y}" stroke="#e8ecf5" stroke-dasharray="2,3"/>`;
+    svg += `<text x="${pad.l - 8}" y="${y + 4}" font-size="10" fill="#687386" text-anchor="end">${val}</text>`;
+  }
+  last14.forEach((d, i) => {
+    const x = pad.l + i * (barWidth + barGap) + barGap / 2;
+    const barH = ((d.sales || 0) / maxSales) * ih;
+    const y = pad.t + ih - barH;
+    const color = d.revenue != null && d.cost != null && d.revenue - d.cost > 0 ? "#315efb" : "#cbd5e0";
+    svg += `<rect x="${x}" y="${y}" width="${barWidth}" height="${barH}" fill="${color}" rx="4"/>`;
+    svg += `<text x="${x + barWidth/2}" y="${pad.t + ih + 16}" font-size="9" fill="#687386" text-anchor="middle">${d.date.slice(5)}</text>`;
+    svg += `<text x="${x + barWidth/2}" y="${y - 4}" font-size="10" fill="#172033" text-anchor="middle" font-weight="600">${d.sales}</text>`;
+  });
+  svg += `</svg>`;
+  container.innerHTML = svg;
+}
+
+function renderMenuEngineering() {
+  const grid = $("menuEngineeringGrid");
+  if (!grid) return;
+  const stats = {};
+  meals.forEach(m => { stats[m.id] = { name: m.name, qty: 0, profit: 0, revenue: 0 }; });
+  history.forEach(h => {
+    if (!h.dist) return;
+    h.dist.forEach(d => {
+      if (stats[d.id]) {
+        stats[d.id].qty += d.qty;
+        const meal = meals.find(m => m.id === d.id);
+        if (meal) {
+          const c = getMealCosts(meal);
+          stats[d.id].profit += d.qty * ((meal.price || 0) - c.total);
+          stats[d.id].revenue += d.qty * (meal.price || 0);
+        }
+      }
+    });
+  });
+  const arr = Object.values(stats);
+  if (arr.length === 0 || arr.every(x => x.qty === 0)) {
+    grid.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px;grid-column:1/-1">需累積銷售紀錄才能進行菜單工程分析。</div>';
+    return;
+  }
+  const avgQty = arr.reduce((s, x) => s + x.qty, 0) / arr.length;
+  const avgProfitPerUnit = arr.reduce((s, x) => s + (x.qty > 0 ? x.profit / x.qty : 0), 0) / arr.length;
+  const quadrants = { star: [], plowhorse: [], puzzle: [], dog: [] };
+  arr.forEach(x => {
+    const unitProfit = x.qty > 0 ? x.profit / x.qty : 0;
+    const highQty = x.qty >= avgQty;
+    const highProfit = unitProfit >= avgProfitPerUnit;
+    if (highQty && highProfit) quadrants.star.push(x);
+    else if (highQty && !highProfit) quadrants.plowhorse.push(x);
+    else if (!highQty && highProfit) quadrants.puzzle.push(x);
+    else quadrants.dog.push(x);
+  });
+  const renderQ = (key, label, cls) => {
+    const items = quadrants[key];
+    return `<div class="quadrant ${cls}">
+      <h4>${label}</h4>
+      ${items.length ? items.map(x => `<div class="quadrant-item"><span>${escapeAttr(x.name)}</span><span>${x.qty}份 / ${money(x.profit)}</span></div>`).join("") : '<div style="color:var(--muted);font-size:12px">無</div>'}
+    </div>`;
+  };
+  grid.innerHTML =
+    renderQ("star", "⭐ TOP1（高銷高利）", "star") +
+    renderQ("plowhorse", "🐴 TOP2（高銷低利）", "plowhorse") +
+    renderQ("puzzle", "🧩 TOP3（低銷高利）", "puzzle") +
+    renderQ("dog", "🐶 TOP4（低銷低利）", "dog");
+}
+
+function renderWeekdayWeatherAnalysis() {
+  const weekdayNames = ["週日","週一","週二","週三","週四","週五","週六"];
+  const weekdayStats = {};
+  const weatherStats = {};
+  history.forEach(h => {
+    if (h.sales == null) return;
+    const wd = h.weekday !== null && h.weekday !== undefined ? h.weekday : new Date(h.date).getDay();
+    if (!weekdayStats[wd]) weekdayStats[wd] = { sum: 0, count: 0 };
+    weekdayStats[wd].sum += h.sales; weekdayStats[wd].count++;
+    const w = h.weather;
+    if (w !== null && w !== undefined) {
+      const key = w === 0 ? "晴天" : w <= 0.1 ? "陰天" : w <= 0.2 ? "小雨" : w <= 0.3 ? "雷陣雨" : w <= 0.4 ? "大雨" : "豪雨";
+      if (!weatherStats[key]) weatherStats[key] = { sum: 0, count: 0 };
+      weatherStats[key].sum += h.sales; weatherStats[key].count++;
+    }
+  });
+  $("weekdayAnalysis").innerHTML = [0,1,2,3,4,5,6].map(wd => {
+    const s = weekdayStats[wd];
+    return s ? `<tr><td>${weekdayNames[wd]}</td><td>${Math.round(s.sum/s.count)} 份</td><td>${s.count}</td></tr>` : `<tr><td>${weekdayNames[wd]}</td><td>—</td><td>0</td></tr>`;
+  }).join("");
+  $("weatherAnalysis").innerHTML = Object.keys(weatherStats).length
+    ? Object.entries(weatherStats).map(([k, s]) => `<tr><td>${k}</td><td>${Math.round(s.sum/s.count)} 份</td><td>${s.count}</td></tr>`).join("")
+    : '<tr><td colspan="3" style="text-align:center;color:var(--muted)">無天氣資料</td></tr>';
+}
+
+function renderProfitAnalysis() {
+  const totalRev = history.reduce((s, x) => s + (x.revenue || 0), 0);
+  const totalCost = history.reduce((s, x) => s + (x.cost || 0), 0);
+  const totalProfit = totalRev - totalCost;
+  $("totalRevenue").textContent = money(totalRev);
+  $("totalCost").textContent = money(totalCost);
+  $("totalProfit").textContent = money(totalProfit);
+  $("avgMargin").textContent = totalRev > 0 ? ((totalProfit / totalRev) * 100).toFixed(1) + "%" : "—";
+
+  const container = $("profitChartContainer");
+  const recent = history.slice(0, 10).reverse().filter(x => x.profit != null);
+  if (recent.length < 2) {
+    container.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px;font-size:13px">累積紀錄後顯示每日毛利。</div>';
+  } else {
+    const w = Math.max(600, container.clientWidth - 32);
+    const h = 200;
+    const pad = { t: 20, r: 20, b: 50, l: 60 };
+    const iw = w - pad.l - pad.r;
+    const ih = h - pad.t - pad.b;
+    const maxV = Math.max(...recent.map(x => Math.max(x.profit, 0)), 10);
+    const minV = Math.min(...recent.map(x => Math.min(x.profit, 0)), 0);
+    const range = maxV - minV || 1;
+    const barWidth = iw / recent.length * 0.7;
+    const barGap = iw / recent.length * 0.3;
+    let svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">`;
+    const zeroY = pad.t + ih - ((0 - minV) / range) * ih;
+    svg += `<line x1="${pad.l}" y1="${zeroY}" x2="${w - pad.r}" y2="${zeroY}" stroke="#cbd5e0" stroke-width="1"/>`;
+    recent.forEach((d, i) => {
+      const x = pad.l + i * (barWidth + barGap) + barGap / 2;
+      const v = d.profit;
+      const barH = (Math.abs(v) / range) * ih;
+      const y = v >= 0 ? zeroY - barH : zeroY;
+      const color = v >= 0 ? "#30b57a" : "#e05a5a";
+      svg += `<rect x="${x}" y="${y}" width="${barWidth}" height="${barH}" fill="${color}" rx="3"/>`;
+      svg += `<text x="${x + barWidth/2}" y="${pad.t + ih + 16}" font-size="9" fill="#687386" text-anchor="middle">${d.date.slice(5)}</text>`;
+      svg += `<text x="${x + barWidth/2}" y="${v >= 0 ? y - 4 : y + barH + 12}" font-size="9" fill="#172033" text-anchor="middle" font-weight="600">$${Math.round(v)}</text>`;
+    });
+    svg += `</svg>`;
+    container.innerHTML = svg;
+  }
+
+  const mealStats = {};
+  meals.forEach(m => { mealStats[m.id] = { name: m.name, qty: 0, revenue: 0, profit: 0 }; });
+  history.forEach(h => {
+    if (!h.dist) return;
+    h.dist.forEach(d => {
+      if (mealStats[d.id]) {
+        mealStats[d.id].qty += d.qty;
+        const meal = meals.find(m => m.id === d.id);
+        if (meal) {
+          const c = getMealCosts(meal);
+          mealStats[d.id].revenue += d.qty * (meal.price || 0);
+          mealStats[d.id].profit += d.qty * ((meal.price || 0) - c.total);
+        }
+      }
+    });
+  });
+  $("mealPerformanceTable").innerHTML = Object.values(mealStats).map(x =>
+    `<tr><td>${escapeAttr(x.name)}</td><td>${x.qty}</td><td>${money(x.revenue)}</td><td style="color:${x.profit>=0?'var(--green)':'var(--red)'}">${money(x.profit)}</td></tr>`
+  ).join("") || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">尚無資料</td></tr>';
+}
+
+/* ============================================================
+   資料設定
+============================================================ */
+function exportJSON() {
+  const data = {
+    version: "v1.1",
+    exportDate: new Date().toISOString(),
+    meals, inventory, history, manualRatios, selectedRegion, appSettings
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `food-system-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.meals || !data.inventory || !data.history) throw new Error("備份格式不正確");
+      if (!confirm("匯入將覆蓋現有資料，是否繼續？")) return;
+      meals = data.meals;
+      inventory = data.inventory;
+      history = data.history;
+      manualRatios = data.manualRatios || {};
+      selectedRegion = data.selectedRegion || { city: "新北市", district: "板橋區" };
+      appSettings = data.appSettings || { defaultBuffer: 5, defaultMinOrder: 0 };
+      activeMealId = meals[0]?.id || null;
+      saveMeals(); saveInventory(); saveHistory(); saveRatios(); saveRegion();
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(appSettings));
+      alert("✅ 匯入成功，即將重新載入頁面。");
+      location.reload();
+    } catch (err) {
+      alert("❌ 匯入失敗：" + err.message);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+function exportCSV() {
+  if (!history.length) return alert("目前沒有銷售紀錄");
+  const headers = ["日期", "售出份數", "銷售額", "成本", "毛利", "天氣係數", "星期"];
+  const weekdayNames = ["週日","週一","週二","週三","週四","週五","週六"];
+  const rows = history.map(h => [
+    h.date, h.sales,
+    h.revenue != null ? h.revenue.toFixed(2) : "",
+    h.cost != null ? h.cost.toFixed(2) : "",
+    h.profit != null ? h.profit.toFixed(2) : "",
+    h.weather != null ? h.weather : "",
+    h.weekday !== null && h.weekday !== undefined ? weekdayNames[h.weekday] : ""
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(v => `"${v}"`).join(",")).join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `sales-record-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function resetAllData() {
+  if (!confirm("⚠️ 這將清除所有餐點、庫存、銷售紀錄與設定，且無法復原！\n\n確定要重置嗎？")) return;
+  if (!confirm("再次確認：所有資料都會被刪除。")) return;
+  localStorage.removeItem(STORAGE_KEYS.meals);
+  localStorage.removeItem(STORAGE_KEYS.inventory);
+  localStorage.removeItem(STORAGE_KEYS.history);
+  localStorage.removeItem(STORAGE_KEYS.ratios);
+  localStorage.removeItem(STORAGE_KEYS.region);
+  localStorage.removeItem(STORAGE_KEYS.settings);
+  location.reload();
+}
+
+function clearHistoryOnly() {
+  if (!confirm("確定清除所有銷售紀錄？（餐點與庫存不會變動）")) return;
+  history = [];
+  saveHistory();
+  renderHistory();
+  renderAnalytics();
+  calculate();
+}
+
+/* ============================================================
+   恢復預設值
+============================================================ */
+function resetDefaults() {
+  $("weekday").value = new Date().getDay();
+  $("weather").value = "0";
+  $("baseSales").value = 100;
+  $("buffer").value = 5;
+  $("minimumOrder").value = 0;
+  $("salesAdjust").value = 0;
+  $("mealRatioMode").value = "equal";
+  meals = defaultMeals();
+  activeMealId = meals[0].id;
+  saveMeals();
+  inventory = {};
+  saveInventory();
+  manualRatios = {};
+  saveRatios();
+  renderMealList();
+  loadMealToEditor();
+  renderCost();
+  renderInventory();
+  renderMealRatios();
+  renderLowStockAlerts();
+  calculate();
+}
+
+/* ============================================================
+   分頁切換
+============================================================ */
+document.querySelectorAll(".tab").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    ["dashboard", "menu", "forecast", "inventory", "sales", "analytics", "settings"].forEach(id => {
+      $(id).classList.toggle("hidden", id !== b.dataset.tab);
+    });
+    if (b.dataset.tab === "menu") { renderMealList(); loadMealToEditor(); renderCost(); }
+    if (b.dataset.tab === "forecast") { renderMealRatios(); calculate(); }
+    if (b.dataset.tab === "inventory") { renderInventory(); renderLowStockAlerts(); }
+    if (b.dataset.tab === "sales") { renderHistory(); renderSaleSelectors(); updateSaleRecordPreview(); }
+    if (b.dataset.tab === "analytics") { renderAnalytics(); }
+    if (b.dataset.tab === "settings") { updateInfo(); }
+  });
+});
+
+function updateInfo() {
+  $("infoMealCount").textContent = meals.length;
+  $("infoHistoryCount").textContent = history.length;
+  $("infoIngredientCount").textContent = getAllIngredients().length;
+}
+
+/* ============================================================
+   綁定事件
+============================================================ */
+function bindInputs() {
+  ["weekday", "weather", "baseSales", "buffer", "minimumOrder", "salesAdjust", "mealRatioMode"].forEach(id => {
+    const el = $(id);
+    if (el) el.addEventListener("input", calculate);
+  });
+  ["mealName", "price", "fixedCost", "otherCost", "containerCost", "utensilCost", "sideCost", "targetMargin"].forEach(id => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("input", () => {
+      const m = getActiveMeal();
+      if (!m) return;
+      const key = id === "mealName" ? "name" : id;
+      m[key] = (key === "name") ? el.value : (Number(el.value) || 0);
+      saveMeals();
+      if (key === "name") {
+        $("editorTitle").textContent = `編輯餐點：${m.name}`;
+        renderMealList();
+      }
+      renderCost();
+      calculate();
+    });
+  });
+  $("mealRatioMode").addEventListener("change", () => {
+    renderMealRatios();
+    calculate();
+  });
+  $("regionDistrict").addEventListener("change", onDistrictChange);
+  $("recordSales").addEventListener("input", updateSaleRecordPreview);
+  $("recordDate").addEventListener("change", updateSaleRecordPreview);
+}
+
+/* ============================================================
+   初始化
+============================================================ */
+function init() {
+  loadAllData();
+  initRegionSelectors();
+  renderMealList();
+  loadMealToEditor();
+  renderCost();
+  renderInventory();
+  renderMealRatios();
+  renderHistory();
+  renderSaleSelectors();
+  renderLowStockAlerts();
+  renderAnalytics();
+  $("recordDate").value = new Date().toISOString().slice(0, 10);
+  $("weekday").value = new Date().getDay();
+  $("settingsDefaultBuffer").value = appSettings.defaultBuffer;
+  $("settingsDefaultMinOrder").value = appSettings.defaultMinOrder;
+  bindInputs();
+  calculate();
+  updateWeatherDisplay();
+  updateSaleRecordPreview();
+  updateInfo();
+  window.addEventListener("resize", () => {
+    if (!$("analytics").classList.contains("hidden")) renderAnalytics();
+  });
+}
+
+init();
+</script>
+</body>
+</html>
